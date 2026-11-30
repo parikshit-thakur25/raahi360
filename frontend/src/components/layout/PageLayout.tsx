@@ -1,6 +1,5 @@
 import React from 'react';
 import { Navbar } from './Navbar';
-import { Footer } from './Footer';
 
 export function PageLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +8,6 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-grow pt-18">
         {children}
       </main>
-      <Footer />
     </div>
   );
 }
