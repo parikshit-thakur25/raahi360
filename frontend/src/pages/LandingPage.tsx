@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Compass,
@@ -29,6 +29,19 @@ export function LandingPage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const navigate = useNavigate();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === '/' && document.activeElement !== searchInputRef.current) {
+        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     destinationApi
@@ -117,6 +130,7 @@ export function LandingPage() {
               <div className="flex items-center gap-3 px-3.5 py-2 flex-1 w-full text-slate-800">
                 <Search className="w-5 h-5 text-cyan-400 shrink-0" />
                 <input
+                  ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
@@ -125,6 +139,9 @@ export function LandingPage() {
                     isDark ? 'text-white' : 'text-slate-900'
                   }`}
                 />
+                <kbd className="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-slate-800/80 text-slate-400 border border-slate-700 shrink-0">
+                  /
+                </kbd>
               </div>
               <Button
                 type="submit"

@@ -80,6 +80,15 @@ class FactorBreakdown(BaseModel):
     status: str  # positive, neutral, warning
 
 
+class AlgorithmBreakdown(BaseModel):
+    formula: str
+    factor_points: dict[str, float]
+    seasonal_penalty: int = 0
+    calculated_raw_score: float
+    weights_percent: dict[str, int]
+    explanation: str
+
+
 class RaahiScoreResponse(BaseModel):
     destination_id: str
     destination_name: str
@@ -92,6 +101,7 @@ class RaahiScoreResponse(BaseModel):
     missing_data: list[str] = Field(default_factory=list)
     calculated_at: str
     disclaimer: str = "Raahi Score is a travel suitability indicator, not a guarantee of safety or local transit conditions."
+    algorithm_breakdown: AlgorithmBreakdown | None = None
 
 
 class LiveRoadStatusResponse(BaseModel):
@@ -105,6 +115,21 @@ class LiveRoadStatusResponse(BaseModel):
     advisory_notes: list[str] = Field(default_factory=list)
 
 
+class NetworkCoverageInfo(BaseModel):
+    jio_status: str
+    airtel_status: str
+    bsnl_status: str
+    corridor_summary: str
+    offline_advisory: str | None = None
+
+
+class SmartPackingItem(BaseModel):
+    category: str  # Clothing, Footwear, Medical, Tech & Cash, Gear, Skincare
+    item: str
+    reason: str
+    priority: str  # Essential, Recommended
+
+
 class DestinationIntelligenceResponse(BaseModel):
     destination: Any
     weather: CurrentWeatherResponse
@@ -113,3 +138,5 @@ class DestinationIntelligenceResponse(BaseModel):
     raahi_score: RaahiScoreResponse
     advisories: list[dict[str, Any]] = Field(default_factory=list)
     live_road_status: LiveRoadStatusResponse | None = None
+    network_coverage: NetworkCoverageInfo | None = None
+    smart_packing_checklist: list[SmartPackingItem] = Field(default_factory=list)

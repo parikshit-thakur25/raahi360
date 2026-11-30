@@ -47,6 +47,8 @@ async def get_destination_intelligence(
         profile=profile,
     )
     road_status = RaahiScoreService.evaluate_live_road_status(destination, weather)
+    network_coverage = RaahiScoreService.get_network_coverage(destination)
+    smart_packing = RaahiScoreService.generate_smart_packing_checklist(destination, weather, aq)
 
     return DestinationIntelligenceResponse(
         destination={
@@ -70,6 +72,8 @@ async def get_destination_intelligence(
         raahi_score=score,
         advisories=[],
         live_road_status=road_status,
+        network_coverage=network_coverage,
+        smart_packing_checklist=smart_packing,
     )
 
 

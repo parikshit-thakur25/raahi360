@@ -8,6 +8,15 @@ export interface FactorBreakdown {
   status: 'positive' | 'neutral' | 'warning';
 }
 
+export interface AlgorithmBreakdownData {
+  formula: string;
+  factor_points: Record<string, number>;
+  seasonal_penalty: number;
+  calculated_raw_score: number;
+  weights_percent: Record<string, number>;
+  explanation: string;
+}
+
 export interface RaahiScoreData {
   destination_id: string;
   destination_name: string;
@@ -20,6 +29,7 @@ export interface RaahiScoreData {
   missing_data: string[];
   calculated_at: string;
   disclaimer: string;
+  algorithm_breakdown?: AlgorithmBreakdownData;
 }
 
 export interface CurrentWeatherData {
@@ -100,6 +110,21 @@ export interface LiveRoadStatusData {
   advisory_notes: string[];
 }
 
+export interface NetworkCoverageData {
+  jio_status: string;
+  airtel_status: string;
+  bsnl_status: string;
+  corridor_summary: string;
+  offline_advisory?: string | null;
+}
+
+export interface SmartPackingItemData {
+  category: string;
+  item: string;
+  reason: string;
+  priority: 'Essential' | 'Recommended';
+}
+
 export interface DestinationIntelligence {
   destination: any;
   weather: CurrentWeatherData;
@@ -108,6 +133,8 @@ export interface DestinationIntelligence {
   raahi_score: RaahiScoreData;
   advisories: any[];
   live_road_status?: LiveRoadStatusData;
+  network_coverage?: NetworkCoverageData;
+  smart_packing_checklist?: SmartPackingItemData[];
 }
 
 export const intelligenceApi = {
