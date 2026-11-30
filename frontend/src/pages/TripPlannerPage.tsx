@@ -131,7 +131,7 @@ export function TripPlannerPage() {
 
         <div className="pt-2 flex justify-end">
           <Button onClick={handlePlanTrip} variant="primary" size="lg" className="shadow-md">
-            {loading ? 'Evaluating Telemetry...' : 'Analyze Trip Suitability'}
+            {loading ? 'Analyzing Weather & Routes...' : 'Check Trip Suitability'}
             <ArrowRight className="w-4 h-4 ml-1" />
           </Button>
         </div>

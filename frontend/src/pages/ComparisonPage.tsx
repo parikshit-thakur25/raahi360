@@ -75,7 +75,7 @@ export function ComparisonPage() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
           <GitCompare className="w-3.5 h-3.5" />
-          Comparative Intelligence
+          Destination Comparison
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Tri-Destination Comparison
@@ -194,7 +194,7 @@ export function ComparisonPage() {
                     <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                       <div>
                         <h3 className="text-xl font-bold text-white tracking-tight">{destination.name}</h3>
-                        <p className="text-xs text-slate-300">{formatElevation(destination.elevation_meters)}</p>
+                        <p className="text-xs text-slate-300">{destination.region}</p>
                       </div>
                       <Badge variant={raahi_score.overall_score >= 80 ? 'score-excellent' : 'score-good'}>
                         Score {raahi_score.overall_score}
@@ -202,7 +202,7 @@ export function ComparisonPage() {
                     </div>
                   </div>
 
-                  {/* Telemetry Metric Rows */}
+                  {/* Weather & Travel Metric Rows */}
                   <div className="p-5 space-y-4 text-sm divide-y divide-slate-100">
                     <div className="flex items-center justify-between pt-1">
                       <span className="text-slate-500 text-xs">Live Temperature</span>
@@ -240,7 +240,7 @@ export function ComparisonPage() {
                 <div className="p-4 bg-slate-50 border-t border-slate-100">
                   <Link to={`/destination/${destination.slug}`}>
                     <Button variant="outline" size="sm" className="w-full justify-center">
-                      Full Intelligence Page
+                      View Details
                       <ArrowRight className="w-3.5 h-3.5 ml-1" />
                     </Button>
                   </Link>

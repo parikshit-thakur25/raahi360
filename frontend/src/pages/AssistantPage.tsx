@@ -36,7 +36,7 @@ export function AssistantPage() {
     {
       role: 'assistant',
       content:
-        'Hello! I am your **Raahi360 Travel Intelligence Assistant**. Ask me anything about current destination conditions, upcoming snowfall, best seasons, or comparisons across India. Every answer is grounded in verified weather and atmospheric data.',
+        'Hello! I am your **Raahi360 Travel Assistant**. Ask me anything about current destination conditions, upcoming snowfall, best seasons, or comparisons across India. Every answer is grounded in verified live weather data.',
       timestamp: 'Ready',
     },
   ]);
@@ -81,7 +81,7 @@ export function AssistantPage() {
           Grounded AI Assistant
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          AI Travel Intelligence Assistant
+          AI Travel Assistant
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
           Ask questions in natural language. Get recommendations backed by live weather feeds, visibility forecasts, and verified Raahi Scores.

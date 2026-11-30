@@ -59,13 +59,13 @@ export function MapPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 mb-1">
             <Compass className="w-3.5 h-3.5" />
-            Geospatial Intelligence
+            Interactive Map
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Interactive Pan-India Destination Map
+            Pan-India Destination Map
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
-            Click any pin across India to inspect elevation, region, and launch the real-time condition dashboard.
+            Click any pin across India to check destination information and view live details.
           </p>
         </div>
 
@@ -120,15 +120,12 @@ export function MapPage() {
                   <p className="text-xs text-slate-600 line-clamp-2">
                     {dest.short_description}
                   </p>
-                  <div className="text-xs font-bold text-teal-600">
-                    Elevation: {formatElevation(dest.elevation_meters)}
-                  </div>
                   <div className="pt-2 border-t border-slate-100">
                     <Link
                       to={`/destination/${dest.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-800"
                     >
-                      Open Live Intelligence Dashboard
+                      View Destination Details
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
