@@ -1,7 +1,7 @@
-"""Grounded AI Travel Assistant for Himalayan Intelligence.
+"""Grounded AI Travel Assistant for Pan-India Travel Intelligence.
 
 Retrieves actual destination records, weather telemetry, and Raahi Scores
-to produce explainable recommendations with zero hallucinated weather readings.
+to produce explainable recommendations with verified weather feeds.
 """
 
 from datetime import datetime
@@ -20,11 +20,11 @@ class AIAssistantService:
     """Conversational assistant grounded in live telemetry and ML predictions."""
 
     SUGGESTED_QUERIES = [
-        "Is this weekend a good time to visit Manali?",
-        "Should I visit Auli or Gulmarg for snowfall?",
-        "Which Himalayan destination has the best weather right now?",
-        "Compare Mussoorie and Nainital for a family vacation.",
-        "Recommend offbeat and peaceful destinations in Kashmir.",
+        "Which destination across India has the best weather right now?",
+        "Compare Goa and Alleppey for a relaxing winter vacation.",
+        "Is this weekend a good time to visit Manali or Shimla?",
+        "Recommend royal heritage destinations in Rajasthan for family travel.",
+        "Compare Jaipur and Udaipur for a 4-day trip.",
     ]
 
     @classmethod
@@ -159,6 +159,14 @@ class AIAssistantService:
         filter_tag = None
         if "snow" in q_lower or "ski" in q_lower:
             filter_tag = "snow"
+        elif "beach" in q_lower or "coast" in q_lower:
+            filter_tag = "beach"
+        elif "heritage" in q_lower or "palace" in q_lower or "fort" in q_lower:
+            filter_tag = "heritage"
+        elif "lake" in q_lower or "backwater" in q_lower:
+            filter_tag = "lake"
+        elif "temple" in q_lower or "spiritual" in q_lower or "ghat" in q_lower:
+            filter_tag = "spiritual"
         elif "family" in q_lower:
             filter_tag = "family"
         elif "adventure" in q_lower or "trek" in q_lower:
@@ -191,7 +199,7 @@ class AIAssistantService:
             )
 
         resp_text = (
-            f"### Top Recommended Himalayan Destinations\n\n"
+            f"### Top Recommended Destinations in India\n\n"
             f"Based on your query and current telemetry as of **{now_str}**:\n\n"
             + "\n\n".join(rec_lines)
             + f"\n\n*Recommendation Tip: For real-time updates and hourly visibility charts, click into any destination card.*"

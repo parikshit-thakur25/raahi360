@@ -26,7 +26,7 @@ export function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
-            <Mountain className="w-5 h-5 text-white" />
+            <Compass className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">

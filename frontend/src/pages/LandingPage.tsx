@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Compass,
   CloudSun,
@@ -10,18 +10,31 @@ import {
   MapPin,
   Mountain,
   Eye,
-  CheckCircle2,
   Calendar,
-  Layers,
+  Search,
+  Wind,
+  CheckCircle2,
+  TrendingUp,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { DestinationGrid } from '../components/destinations/DestinationGrid';
 import { destinationApi } from '../services/destinationApi';
 import type { Destination } from '../types/destination';
 
+const QUICK_CATEGORIES = [
+  { label: '❄️ Snow & Skiing', tag: 'snow' },
+  { label: '🏰 Royal Heritage', tag: 'heritage' },
+  { label: '🌴 Beaches & Coast', tag: 'beach' },
+  { label: '☕ Tea Estates & Hills', tag: 'hill_station' },
+  { label: '🛶 Lakes & Backwaters', tag: 'lake' },
+  { label: '🕉️ Sacred Ghats', tag: 'spiritual' },
+];
+
 export function LandingPage() {
   const [featuredDestinations, setFeaturedDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     destinationApi
@@ -31,20 +44,25 @@ export function LandingPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  return (
-    <div className="space-y-24 pb-20">
-      {/* --- HERO SECTION --- */}
-      <section className="relative min-h-[85vh] flex items-center justify-center bg-gradient-to-b from-[#0A1628] via-[#0F1D36] to-[#0A1628] text-white px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
-        {/* Subtle decorative background ambient glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-blue-600/20 to-teal-400/20 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/explore?search=${encodeURIComponent(searchQuery.trim())}`);
+    } else {
+      navigate('/explore');
+    }
+  };
 
+  return (
+    <div className="space-y-20 pb-20">
+      {/* --- HERO SECTION --- */}
+      <section className="relative min-h-[80vh] flex items-center justify-center bg-[#0A1628] text-white px-4 sm:px-6 lg:px-8 py-20 overflow-hidden border-b border-slate-800">
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-          {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 backdrop-blur-md shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-teal-400 animate-pulse" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-teal-300">
-              Pan-India Travel Intelligence Platform
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 shadow-xs">
+            <span className="flex h-2 w-2 rounded-full bg-teal-400" />
+            <span className="text-xs font-semibold tracking-wide text-slate-200">
+              India's Travel Intelligence Platform
             </span>
           </div>
 
@@ -57,69 +75,68 @@ export function LandingPage() {
               </span>
             </h1>
             <p className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
-              Explore destinations across India, understand real-time weather, visibility, fog, air quality, and make data-driven travel decisions.
+              Real-time weather telemetry, visibility forecasts, fog risk, air quality, and travel suitability scores for 50+ iconic destinations across India.
             </p>
           </div>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link to="/explore" className="w-full sm:w-auto">
-              <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold shadow-lg shadow-blue-600/30">
-                <Compass className="w-5 h-5 mr-1" />
-                Explore 50+ Destinations
+          {/* Interactive Search Bar */}
+          <form onSubmit={handleHeroSearch} className="max-w-2xl mx-auto">
+            <div className="flex flex-col sm:flex-row items-center bg-white rounded-2xl p-2 shadow-2xl gap-2 border border-slate-200">
+              <div className="flex items-center gap-3 px-3.5 py-2 flex-1 w-full text-slate-800">
+                <Search className="w-5 h-5 text-slate-400 shrink-0" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Where to? (e.g. Manali, Udaipur, Munnar, Goa, Auli...)"
+                  className="w-full text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+                />
+              </div>
+              <Button type="submit" size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-7 shrink-0">
+                Check Conditions
+                <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
-            </Link>
-            <Link to="/trip-planner" className="w-full sm:w-auto">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto font-semibold bg-white/10 hover:bg-white/20 border-white/20 text-white backdrop-blur-sm">
-                Plan Your Trip
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
-            </Link>
-          </div>
+            </div>
+          </form>
 
-          {/* 3 Core Questions Raahi360 Answers */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-8 text-left max-w-3xl mx-auto">
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
-              <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">Question 1</span>
-              <p className="text-sm font-semibold text-white mt-1">Where should I travel?</p>
-              <p className="text-xs text-slate-400 mt-1">Pan-India discovery matched to current conditions and seasonal trends.</p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
-              <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Question 2</span>
-              <p className="text-sm font-semibold text-white mt-1">When is the best time?</p>
-              <p className="text-xs text-slate-400 mt-1">Multi-day forecasts & historical micro-climate models.</p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
-              <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">Question 3</span>
-              <p className="text-sm font-semibold text-white mt-1">Are conditions suitable?</p>
-              <p className="text-xs text-slate-400 mt-1">Transparent Raahi Score aggregating weather, fog, AQI & advisories.</p>
-            </div>
+          {/* Quick Experience Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <span className="text-xs text-slate-400 font-medium mr-1">Popular:</span>
+            {QUICK_CATEGORIES.map(cat => (
+              <Link
+                key={cat.tag}
+                to={`/explore?tag=${cat.tag}`}
+                className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all"
+              >
+                {cat.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* --- STATS STRIP --- */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20">
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xl grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div>
             <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">50+</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Curated Destinations</p>
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Curated Destinations</p>
             <p className="text-[11px] text-slate-400">16 States & UTs across India</p>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 tracking-tight">100%</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Transparent Metrics</p>
-            <p className="text-[11px] text-slate-400">Never fabricate readings</p>
+            <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 tracking-tight">15 Min</div>
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Live Telemetry</p>
+            <p className="text-[11px] text-slate-400">Real-time weather & atmospheric feeds</p>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-teal-600 tracking-tight">0-100</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Raahi Score System</p>
-            <p className="text-[11px] text-slate-400">Suitability indicator</p>
+            <div className="text-3xl sm:text-4xl font-extrabold text-teal-600 tracking-tight">0–100</div>
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Raahi Score™</p>
+            <p className="text-[11px] text-slate-400">Dynamic suitability rating</p>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Live</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Real-time Telemetry</p>
-            <p className="text-[11px] text-slate-400">Open-Meteo & IMD models</p>
+            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">5 Profiles</div>
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Personalized Scoring</p>
+            <p className="text-[11px] text-slate-400">Snow, sun, family, or adventure</p>
           </div>
         </div>
       </section>
@@ -129,18 +146,18 @@ export function LandingPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-              Diverse Regional Coverage
+              Pan-India Discovery
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-              Top Tourist Destinations Across India
+              Top Destinations Across India
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              From snow-capped Himalayan peaks to Rajasthan deserts, Kerala backwaters, Goan coasts, and Eastern hills.
+              Explore snow peaks, royal palaces, coastal beaches, and backwaters with live weather and Raahi Scores.
             </p>
           </div>
           <Link to="/explore">
             <Button variant="outline" size="sm" className="font-semibold whitespace-nowrap">
-              Explore All 50+ Places
+              Explore All 50 Destinations
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>
@@ -150,107 +167,107 @@ export function LandingPage() {
       </section>
 
       {/* --- HOW IT WORKS --- */}
-      <section className="bg-slate-900 text-white py-20 px-4 sm:px-6 lg:px-8 rounded-3xl max-w-7xl mx-auto">
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+      <section className="bg-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8 rounded-3xl max-w-7xl mx-auto">
+        <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
           <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">
-            Decision Architecture
+            Travel Intelligence
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            How Raahi360 Intelligence Works
+            How Raahi360 Works
           </h2>
           <p className="text-sm sm:text-base text-slate-400">
-            Unlike conventional booking engines, Raahi360 delivers condition transparency so you never arrive in unexpected blizzards, zero visibility, or dense fog unprepared.
+            Unlike booking engines that only push hotel rooms, Raahi360 focuses on destination reality so you never arrive unprepared.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* Step 1 */}
-          <div className="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg border border-blue-500/30">
+          <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm border border-blue-500/30">
               01
             </div>
-            <h3 className="text-lg font-bold text-white">Discover & Search</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Browse 29 Himalayan destinations filtered by state, elevation, family suitability, trekking trails, or snow availability.
+            <h3 className="text-base font-bold text-white">Discover by Season & Vibe</h3>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Browse 50 destinations across 16 states filtered by weather preferences, snowfall, hill station altitudes, or coastal relaxation.
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-lg border border-teal-500/30">
+          <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm border border-teal-500/30">
               02
             </div>
-            <h3 className="text-lg font-bold text-white">Analyse Live Telemetry</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Review current temperature, wind speed, visibility forecast, fog risk, particulate AQI, and official weather warnings.
+            <h3 className="text-base font-bold text-white">Analyse Live Conditions</h3>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Review current temperature, feels-like, wind speed, visibility, fog risk alerts, air quality (AQI), and 7-day weather outlooks.
             </p>
           </div>
 
           {/* Step 3 */}
-          <div className="p-6 rounded-2xl bg-slate-800/70 border border-slate-700/80 space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-lg border border-sky-500/30">
+          <div className="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-sm border border-sky-500/30">
               03
             </div>
-            <h3 className="text-lg font-bold text-white">Decide with Confidence</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Inspect the transparent 0-100 Raahi Score, compare up to 3 destinations side by side, and consult the AI Travel Assistant.
+            <h3 className="text-base font-bold text-white">Decide with the Raahi Score™</h3>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Check transparent suitability scores (0–100), compare up to three destinations side-by-side, and evaluate specific trip dates.
             </p>
           </div>
         </div>
       </section>
 
-      {/* --- CORE PLATFORM PILLARS --- */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+      {/* --- CORE PLATFORM CAPABILITIES --- */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-            Comprehensive Travel Intelligence
+            Built for India's Diverse Climates
           </span>
-          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-            Built for Himalayan Complexity
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Everything You Need Before Traveling
           </h2>
-          <p className="text-sm text-slate-600">
-            Himalayan weather changes in hours, not days. Raahi360 delivers multi-layered intelligence modules.
+          <p className="text-sm text-slate-500">
+            From Himalayan snowfall to desert night chills and coastal monsoons, make confident travel plans.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <CloudSun className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Live Weather Telemetry</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Real-time temperature, feels-like, wind direction, rainfall probabilities, and 5-7 day forecasts via OpenWeatherMap & Open-Meteo.
+            <h3 className="text-sm font-bold text-slate-900">Live Weather & 7-Day Forecast</h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Temperature, humidity, precipitation chances, wind speed, and hourly curves for the next 7 days.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
               <Eye className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Visibility & Fog Risk</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Critical for high mountain driving and flight connectivity at Srinagar, Shimla, and Kullu. Tracks fog forecasts and low-visibility events.
+            <h3 className="text-sm font-bold text-slate-900">Visibility & Fog Risk</h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Accurate visibility in meters and dense fog warnings for mountain roads, highway drives, and flights.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <GitCompare className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Tri-Destination Compare</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Compare Gulmarg vs Manali vs Auli across temperature, snow probability, AQI, and suitability before booking leaves.
+            <h3 className="text-sm font-bold text-slate-900">Tri-Destination Comparison</h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Compare 3 places (e.g. Manali vs Auli vs Gulmarg or Goa vs Kerala) side-by-side to choose the winner.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3 hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2.5 hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">AI Travel Assistant</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Grounds LLM responses in real backend observations and historical patterns. Transparent citations with zero hallucinated weather readings.
+            <h3 className="text-sm font-bold text-slate-900">AI Travel Assistant</h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Conversational travel recommendations backed by verified weather telemetry and regional data.
             </p>
           </div>
         </div>
@@ -258,18 +275,24 @@ export function LandingPage() {
 
       {/* --- BOTTOM CTA --- */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-[#0A1628] via-[#111D35] to-[#1A2744] text-white rounded-3xl p-8 sm:p-14 text-center space-y-6 shadow-xl border border-slate-800">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Ready to Explore the Himalayas with Real Intelligence?
+        <div className="bg-[#0A1628] text-white rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-xl border border-slate-800">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Plan Your Next Trip with Complete Confidence
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-            Discover destinations across Uttarakhand, Himachal Pradesh, and Jammu & Kashmir backed by actual atmospheric measurements.
+          <p className="text-sm text-slate-300 max-w-lg mx-auto">
+            Discover destinations across 16 states in India with verified live weather, visibility forecasts, and the Raahi Score.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link to="/explore">
-              <Button size="lg" variant="teal" className="font-semibold shadow-lg shadow-teal-500/20">
-                Start Exploring Now
-                <ArrowRight className="w-4 h-4 ml-2" />
+              <Button size="lg" variant="primary" className="font-semibold shadow-md">
+                <Compass className="w-4 h-4 mr-1.5" />
+                Explore Destinations
+              </Button>
+            </Link>
+            <Link to="/trip-planner">
+              <Button size="lg" variant="outline" className="font-semibold text-white border-slate-700 hover:bg-slate-800">
+                <Calendar className="w-4 h-4 mr-1.5" />
+                Smart Trip Planner
               </Button>
             </Link>
           </div>

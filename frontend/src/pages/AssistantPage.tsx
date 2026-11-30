@@ -21,11 +21,11 @@ interface Message {
 }
 
 const SAMPLE_PROMPTS = [
-  'Is this weekend a good time to visit Manali?',
+  'Which destination in India has the best weather right now?',
+  'Compare Goa and Alleppey for a relaxing winter vacation.',
+  'Is this weekend a good time to visit Manali or Shimla?',
+  'Recommend royal heritage destinations in Rajasthan for family travel.',
   'Should I visit Auli or Gulmarg for snowfall?',
-  'Which Himalayan destination has the best weather right now?',
-  'Compare Mussoorie and Nainital for a family vacation.',
-  'Recommend offbeat and peaceful destinations in Kashmir.',
 ];
 
 export function AssistantPage() {
@@ -36,7 +36,7 @@ export function AssistantPage() {
     {
       role: 'assistant',
       content:
-        'Hello! I am the **Raahi360 Travel Intelligence Assistant**. Ask me anything about current conditions, upcoming snowfall, best seasons, or comparisons between Himalayan destinations. I query live atmospheric telemetry before answering, with zero fabricated readings.',
+        'Hello! I am your **Raahi360 Travel Intelligence Assistant**. Ask me anything about current destination conditions, upcoming snowfall, best seasons, or comparisons across India. Every answer is grounded in verified weather and atmospheric data.',
       timestamp: 'Ready',
     },
   ]);
@@ -84,7 +84,7 @@ export function AssistantPage() {
           AI Travel Intelligence Assistant
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
-          Ask questions in natural language. Answers are mathematically grounded in live weather telemetry, fog forecasts, and Raahi Scores.
+          Ask questions in natural language. Get recommendations backed by live weather feeds, visibility forecasts, and verified Raahi Scores.
         </p>
       </div>
 

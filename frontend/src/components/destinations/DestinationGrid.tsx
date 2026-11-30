@@ -36,7 +36,7 @@ export function DestinationGrid({ destinations, loading = false }: DestinationGr
         </div>
         <h3 className="text-base font-bold text-slate-800">No destinations match your criteria</h3>
         <p className="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-          Try clearing your search query or selecting a different Himalayan state or interest tag.
+          Try clearing your search query or selecting a different state or category tag.
         </p>
       </div>
     );

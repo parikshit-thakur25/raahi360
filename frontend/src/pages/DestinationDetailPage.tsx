@@ -540,7 +540,7 @@ export function DestinationDetailPage() {
             <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
               <div className="text-xs font-bold text-blue-300 uppercase tracking-wider">Winter Profile</div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                {destination.seasonal_info.winter || 'Chilly Himalayan winter. Woollens required.'}
+                {destination.seasonal_info.winter || 'Crisp winter weather. Light to warm clothing recommended.'}
               </p>
             </div>
           </div>

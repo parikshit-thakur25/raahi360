@@ -78,10 +78,10 @@ export function ComparisonPage() {
           Comparative Intelligence
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Himalayan Destination Comparison
+          Tri-Destination Comparison
         </h1>
         <p className="text-sm sm:text-base text-slate-500 max-w-2xl">
-          Compare up to three destinations side-by-side across live temperature, snow probability, fog risk, and suitability scores.
+          Compare up to three destinations side-by-side across live temperature, weather conditions, fog risk, and Raahi Scores to choose the ideal spot.
         </p>
       </div>
 

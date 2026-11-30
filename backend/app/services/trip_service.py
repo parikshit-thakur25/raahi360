@@ -131,7 +131,7 @@ class TripPlannerService:
             "daily_itinerary": day_evaluations,
             "packing_recommendations": packing_tips,
             "disclaimer": (
-                "Forecast values beyond 7 days are based on historical Himalayan seasonal patterns "
+                "Forecast values beyond 7 days are based on historical seasonal patterns and meteorological trends. "
                 "and should not be treated as live meteorological guarantees."
             ),
         }

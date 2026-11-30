@@ -129,7 +129,7 @@ class RaahiScoreService:
             reasons.append("Good visibility for road transit and sightseeing.")
         else:
             vis_sub = 98
-            reasons.append("Crystal clear Himalayan visibility; excellent photography and valley views.")
+            reasons.append("Crystal clear atmospheric visibility; excellent photography and sightseeing conditions.")
 
         factors["visibility"] = FactorBreakdown(
             score=vis_sub,

@@ -124,7 +124,7 @@ export function TripPlannerPage() {
               <option value="snow_seeker">Snow Seeker (Prefer Snowfall)</option>
               <option value="clear_skies">Clear Skies (Sunny & Clear)</option>
               <option value="family">Family & Elderly Friendly</option>
-              <option value="adventure">High Himalayan Adventure</option>
+              <option value="adventure">Adventure & Trekking</option>
             </select>
           </div>
         </div>
