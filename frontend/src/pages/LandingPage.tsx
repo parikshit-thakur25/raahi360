@@ -9,8 +9,6 @@ import {
   Sparkles,
   Calendar,
   Navigation,
-  Code2,
-  ExternalLink,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { DestinationGrid } from '../components/destinations/DestinationGrid';
@@ -186,43 +184,6 @@ export function LandingPage() {
             <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
               Compare up to 3 places simultaneously side-by-side to choose the best destination based on weather, elevation, and suitability scores.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* --- STUDENT PROJECT CREDITS & TECH STACK CARD --- */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
-              <Code2 className="w-4 h-4" />
-              <span>Project Architecture & Tech Stack</span>
-            </div>
-            <h3 className="text-xl font-bold tracking-tight">Raahi360 Full-Stack Web System</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Developed by <strong>Parikshit Thakur</strong>. Built with <strong>Python 3.12 (FastAPI)</strong> on the backend, <strong>React 18 & TypeScript</strong> on the frontend, styled with <strong>Tailwind CSS</strong>, utilizing <strong>Leaflet</strong> for mapping and <strong>Open-Meteo API</strong> for live weather telemetry.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="https://github.com/parikshit-thakur25/raahi360"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              GitHub Source
-            </a>
-            <a
-              href="https://parikshit07.tech"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
-            >
-              Student Portfolio
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       </section>
