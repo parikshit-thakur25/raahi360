@@ -18,6 +18,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   const navLinks = [
     { name: 'Explore', path: '/explore', icon: Compass },
@@ -28,21 +29,25 @@ export function Navbar() {
   ];
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
+    if (path === '/') return location.pathname === '';
     return location.pathname.startsWith(path);
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A1628]/95 backdrop-blur-md border-b border-slate-800/80">
+    <header className="fixed top-0 left-0 right-0 z-50 glass-nav transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:bg-blue-500 transition-colors">
-            <MapPin className="w-4 h-4" />
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:shadow-[0_0_22px_rgba(6,182,212,0.6)] transition-all">
+            <MapPin className="w-4 h-4 text-white" />
           </div>
           <div className="flex items-baseline">
-            <span className="text-xl font-bold tracking-tight text-white">Raahi</span>
-            <span className="text-xl font-extrabold text-blue-400">360</span>
+            <span className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              Raahi
+            </span>
+            <span className="text-xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent ml-0.5">
+              360
+            </span>
           </div>
         </Link>
 
@@ -55,16 +60,24 @@ export function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-all duration-200 ${
+                className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all duration-200 ${
                   active
-                    ? 'text-white bg-slate-800/90 shadow-xs'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                    ? isDark
+                      ? 'text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)]'
+                      : 'text-blue-700 bg-blue-50 border border-blue-200 shadow-xs'
+                    : isDark
+                    ? 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${active ? 'text-blue-400' : 'text-slate-400'}`} />
+                <Icon
+                  className={`w-4 h-4 ${
+                    active ? (isDark ? 'text-cyan-400' : 'text-blue-600') : isDark ? 'text-slate-400' : 'text-slate-500'
+                  }`}
+                />
                 {link.name}
                 {link.badge && (
-                  <span className="ml-1 px-1.5 py-0.2 text-[10px] font-bold rounded-md bg-gradient-to-r from-teal-400 to-blue-500 text-slate-950 uppercase">
+                  <span className="ml-1 px-1.5 py-0.2 text-[10px] font-black rounded-md bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 uppercase shadow-[0_0_8px_rgba(6,182,212,0.4)]">
                     {link.badge}
                   </span>
                 )}
@@ -75,28 +88,36 @@ export function Navbar() {
 
         {/* Right Actions: Background Color Switcher + Explore CTA */}
         <div className="hidden md:flex items-center gap-2.5">
-          {/* Black / White Background Color Switcher */}
+          {/* Black / White Background Color Switcher with Glassy Border */}
           <button
             type="button"
             onClick={toggleTheme}
-            title={`Switch Background Color (Current: ${theme === 'dark' ? 'Black' : 'White'})`}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all duration-200 bg-slate-800/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:border-slate-500 shadow-2xs"
+            title={`Switch Background Color (Current: ${isDark ? 'Black' : 'White'})`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all duration-200 backdrop-blur-md shadow-xs ${
+              isDark
+                ? 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.12)]'
+                : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+            }`}
           >
-            {theme === 'dark' ? (
+            {isDark ? (
               <>
-                <Moon className="w-3.5 h-3.5 text-blue-400" />
-                <span className="text-slate-200">Black</span>
+                <Moon className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="text-slate-200 font-bold">Black</span>
               </>
             ) : (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-slate-200">White</span>
+                <Sun className="w-3.5 h-3.5 text-amber-500" />
+                <span className="text-slate-800 font-bold">White</span>
               </>
             )}
           </button>
 
           <Link to="/explore">
-            <Button variant="primary" size="sm" className="shadow-xs font-semibold">
+            <Button
+              variant="primary"
+              size="sm"
+              className="font-bold shadow-[0_0_15px_rgba(59,130,246,0.3)] bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0"
+            >
               Explore Destinations
             </Button>
           </Link>
@@ -107,19 +128,23 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg bg-slate-800 text-slate-200 border border-slate-700"
+            className={`p-2 rounded-xl border backdrop-blur-md ${
+              isDark
+                ? 'bg-slate-900/80 text-cyan-400 border-cyan-500/30'
+                : 'bg-white text-slate-800 border-slate-200'
+            }`}
             aria-label="Toggle theme"
           >
-            {theme === 'dark' ? (
-              <Moon className="w-4 h-4 text-blue-400" />
-            ) : (
-              <Sun className="w-4 h-4 text-amber-400" />
-            )}
+            {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-500" />}
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            className={`p-2 rounded-xl transition-colors ${
+              isDark
+                ? 'text-slate-300 hover:text-white hover:bg-slate-800'
+                : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+            }`}
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -129,7 +154,11 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0A1628] border-b border-slate-800 px-4 pt-2 pb-6 space-y-1.5">
+        <div
+          className={`md:hidden px-4 pt-2 pb-6 space-y-1.5 border-b backdrop-blur-2xl ${
+            isDark ? 'bg-[#070E1A]/95 border-cyan-500/20' : 'bg-white/95 border-slate-200'
+          }`}
+        >
           {navLinks.map(link => {
             const Icon = link.icon;
             const active = isActive(link.path);
@@ -138,11 +167,21 @@ export function Navbar() {
                 key={link.path}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-base font-medium ${
-                  active ? 'text-white bg-slate-800' : 'text-slate-300 hover:bg-slate-800/50'
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-base font-semibold ${
+                  active
+                    ? isDark
+                      ? 'text-cyan-300 bg-cyan-950/40 border border-cyan-500/30'
+                      : 'text-blue-700 bg-blue-50'
+                    : isDark
+                    ? 'text-slate-300 hover:bg-slate-800/50'
+                    : 'text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                <Icon className={`w-5 h-5 ${active ? 'text-blue-400' : 'text-slate-400'}`} />
+                <Icon
+                  className={`w-5 h-5 ${
+                    active ? (isDark ? 'text-cyan-400' : 'text-blue-600') : isDark ? 'text-slate-400' : 'text-slate-500'
+                  }`}
+                />
                 {link.name}
               </Link>
             );
@@ -150,12 +189,16 @@ export function Navbar() {
           <div className="pt-2">
             <button
               onClick={toggleTheme}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800 text-sm font-semibold text-white"
+              className={`w-full flex items-center justify-between p-3 rounded-xl text-sm font-bold border ${
+                isDark
+                  ? 'bg-slate-900/80 border-cyan-500/30 text-white'
+                  : 'bg-slate-100 border-slate-200 text-slate-800'
+              }`}
             >
               <span>Background Color:</span>
-              <span className="flex items-center gap-1.5 text-blue-400">
-                {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-                {theme === 'dark' ? 'Black' : 'White'}
+              <span className="flex items-center gap-1.5 text-cyan-400">
+                {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-500" />}
+                {isDark ? 'Black' : 'White'}
               </span>
             </button>
           </div>

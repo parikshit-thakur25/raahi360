@@ -22,6 +22,7 @@ import {
   Navigation,
 } from 'lucide-react';
 import { useUserLocation } from '../context/LocationContext';
+import { useTheme } from '../context/ThemeContext';
 import { OriginSelector } from '../components/common/OriginSelector';
 import {
   ResponsiveContainer,
@@ -55,6 +56,8 @@ export function DestinationDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const fetchIntelligence = async (selectedProfile: string) => {
     if (!slug) return;
@@ -148,15 +151,19 @@ export function DestinationDetailPage() {
         </div>
 
         {/* Driving Distance & Departure Location Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-xs">
-          <div className="flex items-center gap-2.5 text-slate-700">
-            <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+        <div
+          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border text-xs ${
+            isDark ? 'glass-card border-slate-700/60 text-slate-200' : 'bg-white border-slate-200/90 shadow-2xs text-slate-700'
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.2)]">
               <Navigation className="w-4 h-4" />
             </div>
             <div>
               <span>Road distance from <strong>{origin.name}</strong> to {destination.name}: </span>
-              <strong className="text-blue-600 font-bold text-sm ml-1">{distance.formatted}</strong>
-              <span className="text-slate-500 font-medium ml-1.5">({distance.driveTime})</span>
+              <strong className="text-cyan-400 font-bold text-sm ml-1">{distance.formatted}</strong>
+              <span className={`font-medium ml-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>({distance.driveTime})</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -167,7 +174,11 @@ export function DestinationDetailPage() {
       </div>
 
       {/* --- HERO BANNER & GALLERY --- */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12">
+      <div
+        className={`rounded-3xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 ${
+          isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+        }`}
+      >
         {/* Main Photo Gallery */}
         <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-full min-h-[380px] bg-slate-900">
           <img
@@ -237,35 +248,39 @@ export function DestinationDetailPage() {
           </div>
 
           {/* Quick Condition Strip */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div
+            className={`p-4 rounded-2xl border space-y-3 ${
+              isDark ? 'bg-slate-900/80 border-slate-700/70' : 'bg-slate-50 border-slate-200/80'
+            }`}
+          >
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase tracking-wider">
               <span>Live Observation</span>
-              <span className="text-blue-600 lowercase font-medium">{weather.observed_at.split('T')[0]}</span>
+              <span className="text-cyan-400 lowercase font-medium">{weather.observed_at.split('T')[0]}</span>
             </div>
 
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-3xl font-extrabold text-slate-900">
+                <div className={`text-3xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
                   {weather.temperature_c}°C
                 </div>
-                <div className="text-xs text-slate-500">
+                <div className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
                   Feels like {weather.feels_like_c}°C • {weather.weather_condition}
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-xs font-bold text-slate-700 block">
+                <span className={`text-xs font-bold block ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
                   {weather.fog_condition}
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                   Vis: {weather.visibility_m >= 1000 ? `${(weather.visibility_m/1000).toFixed(1)}km` : `${weather.visibility_m}m`}
                 </span>
               </div>
             </div>
 
             {weather.is_dense_fog_warning && (
-              <div className="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-medium flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <div className="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium flex items-center gap-1.5">
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                 Dense Fog Warning in effect. Expect reduced highway and pass visibility.
               </div>
             )}
@@ -273,12 +288,22 @@ export function DestinationDetailPage() {
 
           <div className="flex gap-3 pt-2">
             <Link to={`/compare?slugs=${destination.slug}`} className="flex-1">
-              <Button variant="outline" size="sm" className="w-full justify-center">
+              <Button
+                variant="outline"
+                size="sm"
+                className={`w-full justify-center font-bold ${
+                  isDark ? 'bg-slate-900/60 border-slate-700 text-slate-200 hover:border-cyan-400' : ''
+                }`}
+              >
                 Compare with Others
               </Button>
             </Link>
             <Link to={`/trip-planner?dest=${destination.slug}`} className="flex-1">
-              <Button variant="primary" size="sm" className="w-full justify-center">
+              <Button
+                variant="primary"
+                size="sm"
+                className="w-full justify-center font-bold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+              >
                 Plan Trip Dates
               </Button>
             </Link>
@@ -287,7 +312,11 @@ export function DestinationDetailPage() {
       </div>
 
       {/* --- TRAVEL SUITABILITY SCORE --- */}
-      <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+      <section
+        className={`rounded-3xl border p-6 sm:p-8 space-y-6 ${
+          isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+        }`}
+      >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -445,49 +474,57 @@ export function DestinationDetailPage() {
       {/* --- WEATHER & AIR QUALITY DETAILS --- */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Air Quality Card */}
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
+        <div
+          className={`p-6 rounded-3xl border space-y-4 ${
+            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          }`}
+        >
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Air Quality Index (AQI)</h3>
+            <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Air Quality Index (AQI)</h3>
             <Badge variant={air_quality.aqi <= 50 ? 'emerald' : air_quality.aqi <= 100 ? 'sky' : 'amber'}>
               {air_quality.category}
             </Badge>
           </div>
 
           <div className="flex items-center gap-6">
-            <div className="text-4xl font-extrabold text-slate-900">
+            <div className="text-4xl font-black text-cyan-400">
               {air_quality.aqi}
               <span className="text-xs font-medium text-slate-400 ml-1">AQI</span>
             </div>
-            <div className="space-y-1 text-xs text-slate-600">
+            <div className={`space-y-1 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               <div><strong>PM2.5:</strong> {air_quality.pm25} µg/m³</div>
               <div><strong>PM10:</strong> {air_quality.pm10} µg/m³</div>
             </div>
           </div>
 
-          <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl">
+          <p className={`text-xs leading-relaxed p-3 rounded-xl ${isDark ? 'bg-slate-900/60 text-slate-300 border border-slate-800' : 'bg-slate-50 text-slate-600'}`}>
             {air_quality.health_recommendation}
           </p>
         </div>
 
         {/* Visibility & Atmospheric Details */}
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-          <h3 className="text-base font-bold text-slate-900">Current Weather Details</h3>
+        <div
+          className={`p-6 rounded-3xl border space-y-4 ${
+            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          }`}
+        >
+          <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Current Weather Details</h3>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className="p-3 rounded-xl bg-slate-50">
+            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
               <span className="text-xs text-slate-400 block">Humidity</span>
-              <span className="font-bold text-slate-900">{weather.humidity_pct}%</span>
+              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{weather.humidity_pct}%</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50">
+            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
               <span className="text-xs text-slate-400 block">Wind Speed</span>
-              <span className="font-bold text-slate-900">{weather.wind_speed_kmh} km/h</span>
+              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{weather.wind_speed_kmh} km/h</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50">
+            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
               <span className="text-xs text-slate-400 block">Visibility</span>
-              <span className="font-bold text-slate-900">
+              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 {weather.visibility_m >= 1000 ? `${(weather.visibility_m/1000).toFixed(1)} km` : `${weather.visibility_m} m`}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50">
+            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
               <span className="text-xs text-slate-400 block">Sunrise / Sunset</span>
               <span className="font-bold text-slate-900">{weather.sunrise || '06:30'} / {weather.sunset || '18:15'}</span>
             </div>

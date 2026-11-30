@@ -7,10 +7,13 @@ import { DestinationGrid } from '../components/destinations/DestinationGrid';
 import { OriginSelector } from '../components/common/OriginSelector';
 import { useDestinations, useStates, useTags } from '../hooks/useDestinations';
 import { useUserLocation, calculateDistanceKm } from '../context/LocationContext';
+import { useTheme } from '../context/ThemeContext';
 
 export function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { origin } = useUserLocation();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const stateParam = searchParams.get('state') || '';
   const tagParam = searchParams.get('tag') || '';
@@ -82,14 +85,14 @@ export function ExplorePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
-          <Compass className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_12px_rgba(6,182,212,0.15)]">
+          <Compass className="w-3.5 h-3.5 text-cyan-400" />
           Destination Discovery
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className={`text-3xl sm:text-4xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
           Explore Destinations Across India
         </h1>
-        <p className="text-sm sm:text-base text-slate-500 max-w-2xl">
+        <p className={`text-sm sm:text-base max-w-2xl ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
           Browse verified tourist destinations across 16 states — from the snowy Himalayas and Rajasthani forts to Kerala backwaters, Western Ghats, and tropical coastlines.
         </p>
       </div>
@@ -114,20 +117,30 @@ export function ExplorePage() {
       </div>
 
       {/* Controls Strip: Location Origin & Sorting */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-xs">
+      <div
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border text-xs ${
+          isDark
+            ? 'glass-card text-slate-200 border-slate-700/60'
+            : 'bg-white border-slate-200/90 shadow-2xs text-slate-700'
+        }`}
+      >
         <div className="flex items-center gap-2">
-          <Navigation className="w-4 h-4 text-blue-600" />
-          <span className="text-slate-600 font-medium">Departure Point:</span>
+          <Navigation className="w-4 h-4 text-cyan-400" />
+          <span className="font-semibold">Departure Point:</span>
           <OriginSelector />
         </div>
 
         <div className="flex items-center gap-2">
           <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-600 font-medium">Sort By:</span>
+          <span className="font-semibold">Sort By:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className={`border rounded-lg px-2.5 py-1 font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500 ${
+              isDark
+                ? 'bg-slate-900 border-slate-700 text-white'
+                : 'bg-slate-50 border-slate-200 text-slate-800'
+            }`}
           >
             <option value="default">Default Order</option>
             <option value="distance">📍 Closest to Me (Distance)</option>
