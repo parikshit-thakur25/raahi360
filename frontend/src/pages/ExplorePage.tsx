@@ -1,19 +1,23 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Compass, MapPin, Sparkles, Filter } from 'lucide-react';
+import { Compass, Navigation, ArrowUpDown } from 'lucide-react';
 import { DestinationSearch } from '../components/destinations/DestinationSearch';
 import { DestinationFilters } from '../components/destinations/DestinationFilters';
 import { DestinationGrid } from '../components/destinations/DestinationGrid';
+import { OriginSelector } from '../components/common/OriginSelector';
 import { useDestinations, useStates, useTags } from '../hooks/useDestinations';
+import { useUserLocation, calculateDistanceKm } from '../context/LocationContext';
 
 export function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { origin } = useUserLocation();
 
   const stateParam = searchParams.get('state') || '';
   const tagParam = searchParams.get('tag') || '';
   const searchParam = searchParams.get('search') || '';
 
   const [searchTerm, setSearchTerm] = useState(searchParam);
+  const [sortBy, setSortBy] = useState<'default' | 'distance' | 'elevation' | 'name'>('default');
 
   const { states } = useStates();
   const { tags } = useTags();
@@ -28,6 +32,26 @@ export function ExplorePage() {
   }, [stateParam, tagParam, searchTerm]);
 
   const { destinations, total, loading, error } = useDestinations(activeFilters);
+
+  // Sorted destinations
+  const sortedDestinations = useMemo(() => {
+    if (!destinations) return [];
+    const list = [...destinations];
+    if (sortBy === 'distance') {
+      return list.sort((a, b) => {
+        const distA = calculateDistanceKm(origin.latitude, origin.longitude, a.latitude, a.longitude);
+        const distB = calculateDistanceKm(origin.latitude, origin.longitude, b.latitude, b.longitude);
+        return distA - distB;
+      });
+    }
+    if (sortBy === 'elevation') {
+      return list.sort((a, b) => (b.elevation_meters || 0) - (a.elevation_meters || 0));
+    }
+    if (sortBy === 'name') {
+      return list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [destinations, sortBy, origin]);
 
   const handleStateChange = (state: string) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -89,14 +113,38 @@ export function ExplorePage() {
         />
       </div>
 
+      {/* Controls Strip: Location Origin & Sorting */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-xs">
+        <div className="flex items-center gap-2">
+          <Navigation className="w-4 h-4 text-blue-600" />
+          <span className="text-slate-600 font-medium">Departure Point:</span>
+          <OriginSelector />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+          <span className="text-slate-600 font-medium">Sort By:</span>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as any)}
+            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            <option value="default">Default Order</option>
+            <option value="distance">📍 Closest to Me (Distance)</option>
+            <option value="name">Destination Name (A–Z)</option>
+            <option value="elevation">Elevation (High to Low)</option>
+          </select>
+        </div>
+      </div>
+
       {/* Results Header */}
-      <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+      <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
         <span>
-          Showing {loading ? '...' : `${destinations.length} of ${total}`} Destinations
+          Showing {loading ? '...' : `${sortedDestinations.length} of ${total}`} Destinations
         </span>
-        {(stateParam || tagParam || searchTerm) && (
+        {(stateParam || tagParam || searchTerm || sortBy !== 'default') && (
           <span className="text-blue-600 font-bold normal-case">
-            Filters Active
+            {sortBy === 'distance' ? `Sorted by distance from ${origin.name}` : 'Filters Active'}
           </span>
         )}
       </div>
@@ -109,7 +157,7 @@ export function ExplorePage() {
       )}
 
       {/* Destinations Grid */}
-      <DestinationGrid destinations={destinations} loading={loading} />
+      <DestinationGrid destinations={sortedDestinations} loading={loading} />
     </div>
   );
 }

@@ -19,7 +19,10 @@ import {
   RefreshCw,
   CheckCircle2,
   Info,
+  Navigation,
 } from 'lucide-react';
+import { useUserLocation } from '../context/LocationContext';
+import { OriginSelector } from '../components/common/OriginSelector';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -101,6 +104,8 @@ export function DestinationDetailPage() {
   }
 
   const { destination, weather, air_quality, forecast, raahi_score } = intel;
+  const { origin, getDistanceTo } = useUserLocation();
+  const distance = getDistanceTo(destination.latitude, destination.longitude);
 
   // Raahi score color mapping
   const getScoreColorClass = (score: number) => {
@@ -123,21 +128,41 @@ export function DestinationDetailPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 pb-20">
-      {/* Top Navigation breadcrumb */}
-      <div className="flex items-center justify-between">
-        <Link to="/explore" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">
-          <ArrowLeft className="w-4 h-4" />
-          Back to all destinations
-        </Link>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] text-slate-400">Telemetry refreshed</span>
-          <button
-            onClick={() => fetchIntelligence(profile)}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
-            title="Refresh live telemetry"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          </button>
+      {/* Top Navigation & Transit Distance Banner */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <Link to="/explore" className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            Back to all destinations
+          </Link>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-slate-400">Live weather updated</span>
+            <button
+              onClick={() => fetchIntelligence(profile)}
+              className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+              title="Refresh live weather"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
+        </div>
+
+        {/* Driving Distance & Departure Location Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-xs">
+          <div className="flex items-center gap-2.5 text-slate-700">
+            <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <Navigation className="w-4 h-4" />
+            </div>
+            <div>
+              <span>Distance from <strong>{origin.name}</strong> to {destination.name}: </span>
+              <strong className="text-blue-600 font-bold text-sm ml-1">{distance.formatted}</strong>
+              <span className="text-slate-400 ml-1.5">({distance.driveTime})</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-slate-400 hidden md:inline">Change Departure:</span>
+            <OriginSelector />
+          </div>
         </div>
       </div>
 

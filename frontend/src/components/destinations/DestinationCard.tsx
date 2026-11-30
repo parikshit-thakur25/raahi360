@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Mountain, ArrowRight } from 'lucide-react';
+import { MapPin, Mountain, ArrowRight, Navigation } from 'lucide-react';
 import type { Destination } from '../../types/destination';
 import { Badge } from '../ui/Badge';
 import { formatElevation, formatTag, truncateText } from '../../utils/formatters';
+import { useUserLocation } from '../../context/LocationContext';
 
 export function DestinationCard({ destination }: { destination: Destination }) {
+  const { getDistanceTo } = useUserLocation();
+  const distance = getDistanceTo(destination.latitude, destination.longitude);
+
   const photo = destination.photos && destination.photos.length > 0
     ? destination.photos[0]
     : `/images/destinations/${destination.slug}.jpg`;
@@ -32,18 +36,27 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
         {/* Top Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 backdrop-blur-md text-white border border-white/10 shadow-xs flex items-center gap-1">
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 backdrop-blur-md text-white border border-white/10 shadow-xs flex items-center gap-1">
             <MapPin className="w-3 h-3 text-blue-400" />
             {destination.state}
           </span>
 
-          {destination.elevation_meters && (
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 backdrop-blur-md text-teal-300 border border-teal-500/20 shadow-xs flex items-center gap-1">
-              <Mountain className="w-3 h-3 text-teal-400" />
-              {formatElevation(destination.elevation_meters)}
-            </span>
-          )}
+          <div className="flex items-center gap-1.5">
+            {distance.km > 0 && (
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-950/85 backdrop-blur-md text-blue-200 border border-blue-400/30 shadow-xs flex items-center gap-1">
+                <Navigation className="w-3 h-3 text-blue-400" />
+                {distance.formatted}
+              </span>
+            )}
+
+            {destination.elevation_meters && (
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 backdrop-blur-md text-teal-300 border border-teal-500/20 shadow-xs flex items-center gap-1">
+                <Mountain className="w-3 h-3 text-teal-400" />
+                {formatElevation(destination.elevation_meters)}
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Title over bottom of photo */}
@@ -84,15 +97,17 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         </div>
 
         {/* Card Footer Action */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-500">
-            Phase 1 Catalogued
-          </span>
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-1 font-semibold text-slate-500">
+            <Navigation className="w-3.5 h-3.5 text-blue-500" />
+            <span>{distance.km > 0 ? `${distance.formatted} • ${distance.driveTime}` : 'Calculating distance...'}</span>
+          </div>
+
           <Link
             to={`/destination/${destination.slug}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all"
+            className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 hover:translate-x-0.5 transition-all"
           >
-            Explore Intel
+            View Details
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
