@@ -22,6 +22,7 @@ from app.schemas.weather import (
     AirQualityResponse,
     RaahiScoreResponse,
     FactorBreakdown,
+    LiveRoadStatusResponse,
 )
 
 
@@ -206,23 +207,20 @@ class RaahiScoreService:
             status="positive" if aq_sub >= 80 else ("neutral" if aq_sub >= 60 else "warning"),
         )
 
-        # 5. Travel Advisories & Accessibility (0-100)
-        active_advisories = [a for a in (advisories or []) if isinstance(a, dict)]
-        if any(a.get("severity") in ("severe", "high") for a in active_advisories):
-            adv_sub = 25
-            reasons.append("Active weather or road warning issued by authorities for this destination.")
-        elif any(a.get("severity") == "medium" for a in active_advisories):
-            adv_sub = 65
-            reasons.append("Moderate weather advisory in place; check highway status before departure.")
+        # 5. Live Road & Highway Accessibility Factor (0-100)
+        road_status = cls.evaluate_live_road_status(destination, weather, advisories)
+        adv_sub = road_status.grip_score
+
+        if road_status.hazard_level in ("severe", "high"):
+            reasons.append(f"Road Alert: {road_status.status} ({road_status.driving_speed_recommended}).")
         else:
-            adv_sub = 95
-            reasons.append("No active official transit restrictions or severe weather alerts.")
+            reasons.append(f"Road Conditions: {road_status.status}; {road_status.pass_connectivity.lower()}.")
 
         factors["advisory"] = FactorBreakdown(
             score=adv_sub,
             weight=weights["advisory"],
-            label="Safety & Advisories",
-            description="Normal road connectivity" if adv_sub > 80 else "Caution advised",
+            label="Live Road & Transit Safety",
+            description=f"{road_status.status} ({adv_sub}/100 grip)",
             status="positive" if adv_sub >= 80 else ("neutral" if adv_sub >= 60 else "warning"),
         )
 
@@ -257,4 +255,129 @@ class RaahiScoreService:
             key_reasons=reasons[:4],
             missing_data=[],
             calculated_at=weather.observed_at,
+        )
+
+    @classmethod
+    def evaluate_live_road_status(
+        cls,
+        destination: Destination,
+        weather: CurrentWeatherResponse,
+        advisories: list[dict[str, Any]] | None = None,
+    ) -> LiveRoadStatusResponse:
+        """Evaluates real-time highway grip, transit hazards, pass connectivity, and speed advisories."""
+        elev = destination.elevation_meters or 1000
+        temp = weather.temperature_c
+        vis = weather.visibility_m
+        rain_prob = weather.rain_probability_pct
+        snow_prob = weather.snow_probability_pct
+        rain_1h = weather.rain_1h_mm
+        snow_1h = weather.snow_1h_mm
+        wind_kmh = weather.wind_speed_kmh
+        is_fog = weather.is_dense_fog_warning or vis < 800
+
+        penalties = 0
+        advisory_notes: list[str] = []
+        traction_status = "Optimal / Dry Asphalt"
+        hazard_level = "low"
+        speed_rec = "Normal Highway Speeds (70-90 km/h)"
+        pass_conn = "All-Weather Transit Open"
+
+        # 1. Black ice & Sub-zero freezing check
+        if temp <= 2.0 and (snow_prob > 15 or weather.humidity_pct > 80 or snow_1h > 0 or rain_prob > 20):
+            penalties += 45
+            traction_status = "Hazardous: Black Ice Risk"
+            hazard_level = "severe" if temp <= 0 else "high"
+            advisory_notes.append(
+                f"Sub-zero road surface temperature ({temp}°C). High black ice formation risk on shaded mountain curves."
+            )
+        elif snow_1h > 0 or snow_prob >= 50 or weather.weather_code in (71, 73, 75, 77, 85, 86):
+            penalties += 35
+            traction_status = "Snow & Slush / Chains Advised"
+            hazard_level = "high"
+            advisory_notes.append(
+                "Fresh snowfall on approach highways. Anti-skid chains or AWD advised on higher elevations."
+            )
+        elif rain_1h > 4.0 or rain_prob >= 65:
+            penalties += 25
+            traction_status = "Wet Asphalt / Aquaplaning Risk"
+            hazard_level = "moderate"
+            advisory_notes.append(
+                "Standing water and wet asphalt reducing tire grip. Avoid sudden braking on hairpin turns."
+            )
+        elif rain_prob > 30 or rain_1h > 0.2:
+            penalties += 10
+            traction_status = "Damp Surface"
+            advisory_notes.append("Light damp pavement; maintain standard safe following distance.")
+        else:
+            advisory_notes.append("Dry asphalt with optimal tire grip across major highway sectors.")
+
+        # 2. Highway Fog and Visibility
+        if is_fog or vis < 800:
+            penalties += 30
+            hazard_level = "severe" if hazard_level == "high" else "high"
+            advisory_notes.append(
+                f"Highway visibility restricted to {int(vis)}m due to fog. Use low-beam fog lights and stay under 35 km/h."
+            )
+            speed_rec = "Extreme Caution: 25-35 km/h with Fog Lights"
+        elif vis < 2500:
+            penalties += 12
+            if hazard_level == "low":
+                hazard_level = "moderate"
+            advisory_notes.append(
+                f"Moderate haze ({int(vis)}m visibility) on long straight stretches."
+            )
+            speed_rec = "Reduced Highway Speeds (50-65 km/h)"
+
+        # 3. Mountain Passes & High Altitude Elevation
+        if elev >= 2000:
+            if temp <= 0 or snow_prob > 40:
+                pass_conn = "Chains Mandatory on High Passes"
+            else:
+                pass_conn = "High Passes Accessible with Daylight Caution"
+        elif elev >= 1000:
+            pass_conn = "Ghat Roads Open & Flowing"
+        else:
+            pass_conn = "All Highway Corridors Flowing Normally"
+
+        # 4. Wind Hazard
+        if wind_kmh >= 40:
+            penalties += 15
+            advisory_notes.append(f"Strong cross-winds ({wind_kmh} km/h) on exposed valley bridges and ridges.")
+
+        # 5. External official advisories if present
+        active_adv = [a for a in (advisories or []) if isinstance(a, dict)]
+        if any(a.get("severity") in ("severe", "high") for a in active_adv):
+            penalties += 40
+            hazard_level = "severe"
+            pass_conn = "Active Official Highway Warning"
+            advisory_notes.append("State transit department advisory active for this sector.")
+
+        grip_score = max(20, min(100, 100 - penalties))
+
+        # Final speed recommendation if not overridden by fog
+        if "Extreme Caution" not in speed_rec:
+            if hazard_level == "severe":
+                speed_rec = "Emergency Caution: 20-30 km/h"
+            elif hazard_level == "high":
+                speed_rec = "Reduced Speed: 40-50 km/h"
+            elif hazard_level == "moderate":
+                speed_rec = "Prudent Transit: 60-70 km/h"
+            else:
+                speed_rec = "Normal Highway Speeds (70-90 km/h)"
+
+        vis_str = (
+            f"Dense Fog (<{int(vis)}m)"
+            if vis < 800
+            else (f"Mist/Haze ({int(vis)}m)" if vis < 2500 else f"Clear Sight ({int(vis/1000)}km)")
+        )
+
+        return LiveRoadStatusResponse(
+            status=traction_status,
+            grip_score=grip_score,
+            hazard_level=hazard_level,
+            driving_speed_recommended=speed_rec,
+            pass_connectivity=pass_conn,
+            traction_condition=traction_status,
+            visibility_hazard=vis_str,
+            advisory_notes=advisory_notes,
         )

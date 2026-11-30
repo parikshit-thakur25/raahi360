@@ -46,6 +46,7 @@ async def get_destination_intelligence(
         air_quality=aq,
         profile=profile,
     )
+    road_status = RaahiScoreService.evaluate_live_road_status(destination, weather)
 
     return DestinationIntelligenceResponse(
         destination={
@@ -68,6 +69,7 @@ async def get_destination_intelligence(
         forecast=forecast,
         raahi_score=score,
         advisories=[],
+        live_road_status=road_status,
     )
 
 

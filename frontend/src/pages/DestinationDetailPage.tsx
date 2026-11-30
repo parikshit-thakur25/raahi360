@@ -20,6 +20,8 @@ import {
   CheckCircle2,
   Info,
   Navigation,
+  Car,
+  Route,
 } from 'lucide-react';
 import { useUserLocation } from '../context/LocationContext';
 import { useTheme } from '../context/ThemeContext';
@@ -106,7 +108,7 @@ export function DestinationDetailPage() {
     );
   }
 
-  const { destination, weather, air_quality, forecast, raahi_score } = intel;
+  const { destination, weather, air_quality, forecast, raahi_score, live_road_status } = intel;
   const { origin, getDistanceTo } = useUserLocation();
   const distance = getDistanceTo(destination.latitude, destination.longitude);
 
@@ -550,6 +552,130 @@ export function DestinationDetailPage() {
           </div>
         </section>
       </div>
+
+      {/* --- LIVE HIGHWAY TRANSIT & ROAD CONDITIONS PANEL --- */}
+      {live_road_status && (
+        <section
+          className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
+            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          }`}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-slate-800">
+            <div>
+              <div className="flex items-center gap-2">
+                <Car className="w-5 h-5 text-cyan-400" />
+                <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  Live Highway Transit & Mountain Pass Telemetry
+                </h3>
+              </div>
+              <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                Dynamically calculated from live atmospheric sensors, surface friction, fog, and mountain pass elevation.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 ${
+                live_road_status.hazard_level === 'severe'
+                  ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                  : live_road_status.hazard_level === 'high'
+                  ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                  : live_road_status.hazard_level === 'moderate'
+                  ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+                  : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+              }`}>
+                <span className={`w-2 h-2 rounded-full ${
+                  live_road_status.hazard_level === 'severe' ? 'bg-rose-500 animate-ping' : 'bg-emerald-400'
+                }`} />
+                {live_road_status.status}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Grip & Traction Meter */}
+            <div
+              className={`p-4.5 rounded-2xl border space-y-3 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Road Grip & Traction</span>
+                <span className={`text-xs font-extrabold px-2 py-0.5 rounded-md ${
+                  live_road_status.grip_score >= 80 ? 'text-emerald-400 bg-emerald-500/10' : 'text-amber-400 bg-amber-500/10'
+                }`}>
+                  {live_road_status.grip_score}/100 Index
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    live_road_status.grip_score >= 80
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                      : live_road_status.grip_score >= 55
+                      ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
+                      : 'bg-gradient-to-r from-rose-500 to-orange-400'
+                  }`}
+                  style={{ width: `${live_road_status.grip_score}%` }}
+                />
+              </div>
+              <div className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                <strong>Surface State:</strong> {live_road_status.traction_condition}
+              </div>
+            </div>
+
+            {/* Driving Speed Recommendation */}
+            <div
+              className={`p-4.5 rounded-2xl border space-y-3 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Recommended Speed</span>
+              <div className={`text-sm font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                {live_road_status.driving_speed_recommended}
+              </div>
+              <div className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <strong>Visibility Hazard:</strong> {live_road_status.visibility_hazard}
+              </div>
+            </div>
+
+            {/* Pass Connectivity */}
+            <div
+              className={`p-4.5 rounded-2xl border space-y-3 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Pass & Highway Status</span>
+              <div className="text-sm font-black text-cyan-400">
+                {live_road_status.pass_connectivity}
+              </div>
+              <div className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                Continuous telemetry monitoring via Open-Meteo & IMD models.
+              </div>
+            </div>
+          </div>
+
+          {/* Live Road Notes */}
+          {live_road_status.advisory_notes.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                Live Road Advisory Bulletins
+              </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {live_road_status.advisory_notes.map((note, i) => (
+                  <div
+                    key={i}
+                    className={`flex items-start gap-2.5 p-3 rounded-xl border text-xs leading-relaxed ${
+                      isDark ? 'bg-slate-900/40 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200/60 text-slate-700'
+                    }`}
+                  >
+                    <Route className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                    <span>{note}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* --- 7-DAY OUTLOOK & 24-HOUR PROGRESSION --- */}
       <section

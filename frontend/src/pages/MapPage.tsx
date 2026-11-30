@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import { MapPin, Mountain, ArrowRight, Compass } from 'lucide-react';
 import { useDestinations } from '../hooks/useDestinations';
+import { useTheme } from '../context/ThemeContext';
 import { formatElevation } from '../utils/formatters';
 
 // Fix standard Leaflet default marker icons for bundlers
@@ -23,6 +24,8 @@ const customMarkerIcon = (color: string) =>
 export function MapPage() {
   const { destinations, loading } = useDestinations({ limit: 100 });
   const [selectedState, setSelectedState] = useState('');
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const filtered = selectedState
     ? destinations.filter(d => d.state === selectedState)
@@ -57,28 +60,32 @@ export function MapPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 pb-20">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 mb-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-1">
             <Compass className="w-3.5 h-3.5" />
-            Interactive Map
+            Interactive Pan-India Road & Climate Map
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className={`text-3xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
             Pan-India Destination Map
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Click any pin across India to check destination information and view live details.
+          <p className={`text-xs sm:text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            Click any pin across India to inspect regional climate and transit telemetry.
           </p>
         </div>
 
         {/* State filter selector */}
         <div className="flex items-center gap-2">
-          <label htmlFor="state-filter" className="text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+          <label htmlFor="state-filter" className="text-xs font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">
             Filter Region:
           </label>
           <select
             id="state-filter"
             value={selectedState}
             onChange={(e) => setSelectedState(e.target.value)}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
+              isDark
+                ? 'bg-slate-900 border-slate-700 text-white'
+                : 'bg-white border-slate-300 text-slate-800'
+            }`}
           >
             <option value="">All Regions ({destinations.length} Destinations)</option>
             {availableStates.map(st => (

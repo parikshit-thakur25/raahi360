@@ -101,6 +101,20 @@ export function DestinationCard({ destination }: { destination: Destination }) {
               )}
             </div>
           )}
+
+          {/* Live Transit Highway Strip */}
+          <div className="flex items-center gap-2 mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
+            <span className="inline-flex items-center gap-1 font-semibold text-emerald-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Live Road Telemetry
+            </span>
+            <span className="text-slate-400">•</span>
+            <span className={`line-clamp-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              {destination.elevation_meters && destination.elevation_meters >= 2000
+                ? 'Mountain Pass Transit'
+                : 'National Highway Route'}
+            </span>
+          </div>
         </div>
 
         {/* Card Footer Action */}

@@ -56,9 +56,26 @@ class WeatherService:
             hourly = weather_raw.get("hourly", {})
             daily = weather_raw.get("daily", {})
 
-            # Hourly visibility
-            vis_list = hourly.get("visibility", [10000])
-            cur_visibility = float(vis_list[0]) if vis_list else 10000.0
+            # Hourly visibility and current index matching live hour
+            h_all_times = hourly.get("time", [])
+            now_dt = datetime.now()
+            current_hour_idx = 0
+            for idx, t in enumerate(h_all_times):
+                if now_dt.strftime("%Y-%m-%d") in t:
+                    try:
+                        hour_val = int(t.split("T")[1][:2])
+                        if hour_val >= now_dt.hour:
+                            current_hour_idx = idx
+                            break
+                    except Exception:
+                        pass
+
+            vis_list = hourly.get("visibility", [])
+            cur_visibility = (
+                float(vis_list[current_hour_idx])
+                if current_hour_idx < len(vis_list)
+                else (float(vis_list[0]) if vis_list else 10000.0)
+            )
 
             fog_status, dense_fog_warning = get_fog_condition(cur_visibility, code)
 
@@ -97,15 +114,16 @@ class WeatherService:
                     )
                 )
 
-            # Next 24 hours
+            # Next 24 hours starting from the live current hour
             hourly_items: list[HourlyForecastItem] = []
-            h_times = hourly.get("time", [])[:24]
-            h_temps = hourly.get("temperature_2m", [])[:24]
-            h_feels = hourly.get("apparent_temperature", [])[:24]
-            h_probs = hourly.get("precipitation_probability", [])[:24]
-            h_snow = hourly.get("snowfall", [])[:24]
-            h_vis = hourly.get("visibility", [])[:24]
-            h_codes = hourly.get("weather_code", [])[:24]
+            end_hour_idx = min(len(h_all_times), current_hour_idx + 24)
+            h_times = h_all_times[current_hour_idx:end_hour_idx]
+            h_temps = hourly.get("temperature_2m", [])[current_hour_idx:end_hour_idx]
+            h_feels = hourly.get("apparent_temperature", [])[current_hour_idx:end_hour_idx]
+            h_probs = hourly.get("precipitation_probability", [])[current_hour_idx:end_hour_idx]
+            h_snow = hourly.get("snowfall", [])[current_hour_idx:end_hour_idx]
+            h_vis = hourly.get("visibility", [])[current_hour_idx:end_hour_idx]
+            h_codes = hourly.get("weather_code", [])[current_hour_idx:end_hour_idx]
 
             for i in range(len(h_times)):
                 h_code = h_codes[i] if i < len(h_codes) else 0

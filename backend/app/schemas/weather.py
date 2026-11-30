@@ -94,6 +94,17 @@ class RaahiScoreResponse(BaseModel):
     disclaimer: str = "Raahi Score is a travel suitability indicator, not a guarantee of safety or local transit conditions."
 
 
+class LiveRoadStatusResponse(BaseModel):
+    status: str  # e.g. "Optimal / Dry Asphalt", "Caution: Black Ice Risk", "Wet & Slippery", "Severe Fog Hazard"
+    grip_score: int  # 0-100
+    hazard_level: str  # low, moderate, high, severe
+    driving_speed_recommended: str  # e.g. "Normal Highway Speeds (70-90 km/h)"
+    pass_connectivity: str  # e.g. "All-Weather Transit Open", "High Pass Caution", "Restricted / Convoy"
+    traction_condition: str  # e.g. "Dry Asphalt", "Snow & Slush", "Wet Runoff", "Black Ice Frost"
+    visibility_hazard: str  # e.g. "Clear (>5km)", "Moderate Mist (1-3km)", "Dense Fog (<800m)"
+    advisory_notes: list[str] = Field(default_factory=list)
+
+
 class DestinationIntelligenceResponse(BaseModel):
     destination: Any
     weather: CurrentWeatherResponse
@@ -101,3 +112,4 @@ class DestinationIntelligenceResponse(BaseModel):
     forecast: ForecastResponse
     raahi_score: RaahiScoreResponse
     advisories: list[dict[str, Any]] = Field(default_factory=list)
+    live_road_status: LiveRoadStatusResponse | None = None

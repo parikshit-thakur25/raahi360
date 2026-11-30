@@ -89,6 +89,17 @@ export interface ForecastData {
   fetched_at: string;
 }
 
+export interface LiveRoadStatusData {
+  status: string;
+  grip_score: number;
+  hazard_level: 'low' | 'moderate' | 'high' | 'severe';
+  driving_speed_recommended: string;
+  pass_connectivity: string;
+  traction_condition: string;
+  visibility_hazard: string;
+  advisory_notes: string[];
+}
+
 export interface DestinationIntelligence {
   destination: any;
   weather: CurrentWeatherData;
@@ -96,6 +107,7 @@ export interface DestinationIntelligence {
   forecast: ForecastData;
   raahi_score: RaahiScoreData;
   advisories: any[];
+  live_road_status?: LiveRoadStatusData;
 }
 
 export const intelligenceApi = {
