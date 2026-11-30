@@ -292,19 +292,15 @@ export function DestinationDetailPage() {
         </div>
       </div>
 
-      {/* --- RAAHI SCORE SIGNATURE SECTION --- */}
+      {/* --- TRAVEL SUITABILITY SCORE --- */}
       <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 uppercase tracking-wider mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              Signature Intelligence Metric
-            </div>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Raahi Score — Destination Suitability
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              Travel Suitability Score
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Transparent 0-100 score dynamically weighted against your travel preferences.
+              Calculated from current weather, air quality, visibility, and precipitation.
             </p>
           </div>
 
@@ -327,82 +323,56 @@ export function DestinationDetailPage() {
           </div>
         </div>
 
-        {/* Score & Factors Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Score & Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Main Score Dial Card */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-4">
+          <div className="lg:col-span-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-3">
             <div className="relative inline-flex items-center justify-center">
-              <div className={`w-36 h-36 rounded-full border-8 flex flex-col items-center justify-center ${getScoreColorClass(raahi_score.overall_score)}`}>
-                <span className="text-5xl font-black tracking-tight">{raahi_score.overall_score}</span>
+              <div className={`w-32 h-32 rounded-full border-8 flex flex-col items-center justify-center ${getScoreColorClass(raahi_score.overall_score)}`}>
+                <span className="text-4xl font-black tracking-tight">{raahi_score.overall_score}</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">out of 100</span>
               </div>
             </div>
 
             <div>
-              <div className="text-lg font-bold text-slate-900">{raahi_score.category}</div>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-                Evaluated under the <strong>{profile.replace('_', ' ').toUpperCase()}</strong> profile based on current telemetry.
+              <div className="text-base font-bold text-slate-900">{raahi_score.category}</div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                For {profile.replace('_', ' ')} travel
               </p>
-            </div>
-
-            <div className="text-[11px] text-slate-400 italic pt-2 border-t border-slate-200/60">
-              {raahi_score.disclaimer}
             </div>
           </div>
 
-          {/* 5 Factors Breakdown */}
+          {/* Current Conditions Summary List */}
           <div className="lg:col-span-8 space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-              Transparent Factor Contribution
+            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Current Conditions Summary
             </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {Object.entries(raahi_score.factors).map(([key, factor]) => (
-                <div key={key} className="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">{factor.label}</span>
-                    <span className="text-xs font-black text-slate-900">{factor.score}/100</span>
-                  </div>
-                  <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${
-                        factor.score >= 80 ? 'bg-emerald-500' : factor.score >= 60 ? 'bg-blue-500' : 'bg-amber-500'
-                      }`}
-                      style={{ width: `${factor.score}%` }}
-                    />
-                  </div>
-                  <p className="text-[11px] text-slate-500">{factor.description}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Reasons List */}
-            {raahi_score.key_reasons.length > 0 && (
-              <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 text-xs text-slate-700 space-y-1.5 mt-4">
-                <span className="font-bold text-blue-900 block mb-1">Key Factors for This Score:</span>
+            {raahi_score.key_reasons.length > 0 ? (
+              <div className="space-y-2">
                 {raahi_score.key_reasons.map((reason, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0" />
+                  <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <span>{reason}</span>
                   </div>
                 ))}
               </div>
+            ) : (
+              <p className="text-xs text-slate-500">Conditions are normal for this season.</p>
             )}
           </div>
         </div>
       </section>
 
-      {/* --- 24-HOUR HOURLY TEMPERATURE & VISIBILITY CHART --- */}
+      {/* --- 24-HOUR HOURLY TEMPERATURE CHART --- */}
       {forecast.hourly_24h && forecast.hourly_24h.length > 0 && (
         <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-lg font-bold text-slate-900 tracking-tight">
-                24-Hour Temperature & Telemetry Curve
+                24-Hour Temperature Trend
               </h3>
-              <p className="text-xs text-slate-500">Hourly progression for planning daytime activities and transit.</p>
+              <p className="text-xs text-slate-500">Hourly forecast progression from Open-Meteo API.</p>
             </div>
-            <div className="text-xs text-slate-400 font-medium">Source: {forecast.source}</div>
           </div>
 
           <div className="h-64 w-full pt-4">
@@ -439,8 +409,8 @@ export function DestinationDetailPage() {
       {/* --- 7-DAY FORECAST CARDS --- */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xl font-bold text-slate-900 tracking-tight">7-Day Weather Outlook</h3>
-          <span className="text-xs text-slate-500">Includes snow & rain probability</span>
+          <h3 className="text-lg font-bold text-slate-900 tracking-tight">7-Day Weather Forecast</h3>
+          <span className="text-xs text-slate-500">Daily high / low & precipitation</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
@@ -464,22 +434,26 @@ export function DestinationDetailPage() {
               <div className="text-[11px] font-medium text-slate-500 line-clamp-1">
                 {day.weather_condition}
               </div>
-              {day.snow_prob_pct > 0 && (
+              {day.snow_prob_pct > 0 ? (
                 <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">
                   {Math.round(day.snow_prob_pct)}% snow
                 </span>
-              )}
+              ) : day.rain_prob_pct > 0 ? (
+                <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
+                  {Math.round(day.rain_prob_pct)}% rain
+                </span>
+              ) : null}
             </div>
           ))}
         </div>
       </section>
 
-      {/* --- AIR QUALITY & DETAILED TELEMETRY GRID --- */}
+      {/* --- WEATHER & AIR QUALITY DETAILS --- */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Air Quality Card */}
         <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900">Air Quality Telemetry</h3>
+            <h3 className="text-base font-bold text-slate-900">Air Quality Index (AQI)</h3>
             <Badge variant={air_quality.aqi <= 50 ? 'emerald' : air_quality.aqi <= 100 ? 'sky' : 'amber'}>
               {air_quality.category}
             </Badge>
@@ -496,16 +470,15 @@ export function DestinationDetailPage() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 leading-relaxed bg-slate-50 p-3 rounded-xl">
+          <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl">
             {air_quality.health_recommendation}
           </p>
-          <div className="text-[10px] text-slate-400">Attribution: {air_quality.source}</div>
         </div>
 
-        {/* Visibility & Atmospheric Pressure */}
+        {/* Visibility & Atmospheric Details */}
         <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-          <h3 className="text-base font-bold text-slate-900">Atmospheric Measurements</h3>
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <h3 className="text-base font-bold text-slate-900">Current Weather Details</h3>
+          <div className="grid grid-cols-2 gap-3 text-sm">
             <div className="p-3 rounded-xl bg-slate-50">
               <span className="text-xs text-slate-400 block">Humidity</span>
               <span className="font-bold text-slate-900">{weather.humidity_pct}%</span>
@@ -515,36 +488,37 @@ export function DestinationDetailPage() {
               <span className="font-bold text-slate-900">{weather.wind_speed_kmh} km/h</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50">
+              <span className="text-xs text-slate-400 block">Visibility</span>
+              <span className="font-bold text-slate-900">
+                {weather.visibility_m >= 1000 ? `${(weather.visibility_m/1000).toFixed(1)} km` : `${weather.visibility_m} m`}
+              </span>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50">
               <span className="text-xs text-slate-400 block">Sunrise / Sunset</span>
               <span className="font-bold text-slate-900">{weather.sunrise || '06:30'} / {weather.sunset || '18:15'}</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50">
-              <span className="text-xs text-slate-400 block">Pressure</span>
-              <span className="font-bold text-slate-900">{weather.pressure_hpa || 1013} hPa</span>
-            </div>
           </div>
-          <div className="text-[10px] text-slate-400">Telemetry verified: {weather.source}</div>
         </div>
       </div>
 
-      {/* --- SEASONAL INTELLIGENCE --- */}
+      {/* --- BEST TIME TO VISIT --- */}
       {destination.seasonal_info && (
         <section className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white space-y-6">
           <div>
-            <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">
-              Micro-Climate Patterns
-            </span>
-            <h3 className="text-2xl font-bold tracking-tight mt-1">
-              Seasonal Characteristics & Travel Windows
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+              Best Time to Visit & Seasonal Guide
             </h3>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              Recommended travel windows and seasonal climate breakdown.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-teal-300 uppercase tracking-wider">Best Months to Visit</div>
+              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Best Months to Visit</div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {(destination.seasonal_info.best_months || []).map((m: string) => (
-                  <span key={m} className="px-2 py-0.5 rounded text-xs font-medium bg-teal-500/20 text-teal-300">
+                  <span key={m} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {m}
                   </span>
                 ))}
@@ -552,10 +526,10 @@ export function DestinationDetailPage() {
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-rose-300 uppercase tracking-wider">Caution / Avoid Months</div>
+              <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">Monsoon / Months to Avoid</div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {(destination.seasonal_info.avoid_months || ['None']).map((m: string) => (
-                  <span key={m} className="px-2 py-0.5 rounded text-xs font-medium bg-rose-500/20 text-rose-300">
+                  <span key={m} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     {m}
                   </span>
                 ))}
@@ -563,7 +537,7 @@ export function DestinationDetailPage() {
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-blue-300 uppercase tracking-wider">Winter Profile</div>
+              <div className="text-xs font-bold text-blue-300 uppercase tracking-wider">Winter Season Info</div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {destination.seasonal_info.winter || 'Crisp winter weather. Light to warm clothing recommended.'}
               </p>
