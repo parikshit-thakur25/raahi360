@@ -93,7 +93,7 @@ export function LandingPage() {
                 isDark ? 'text-slate-300 font-normal' : 'text-slate-700 font-medium'
               }`}
             >
-              Calculate live driving distance from your location, view real-time Open-Meteo weather forecasts, fog alerts, and travel suitability scores for 50+ Indian destinations.
+              Calculate live driving distance from your location, view real-time Open-Meteo weather forecasts, fog alerts, and travel suitability scores for 40+ Indian destinations.
             </p>
           </div>
 

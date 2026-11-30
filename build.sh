@@ -10,7 +10,7 @@ pip install --upgrade pip
 pip install -r backend/requirements.txt
 
 # 2. Seed database in both root and backend directory
-echo "🌱 Initializing and seeding 50 Indian destinations..."
+echo "🌱 Initializing and seeding 40+ Indian destinations..."
 cd backend
 python seed_data.py
 cd ..

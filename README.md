@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Know Your Destination Before You Go.</strong><br />
-  Real-time weather telemetry, visibility & fog forecasts, Raahi Score™ suitability modeling, and AI-grounded trip planning across 50+ iconic tourist destinations in India.
+  Real-time weather telemetry, visibility & fog forecasts, Raahi Score™ suitability modeling, and AI-grounded trip planning across 40+ iconic tourist destinations in India.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
   <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/Destinations-50+_Across_16_States-blueviolet?style=flat-square" alt="50+ Destinations" />
+  <img src="https://img.shields.io/badge/Destinations-40+_Across_16_States-blueviolet?style=flat-square" alt="40+ Destinations" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
 </p>
 
@@ -38,7 +38,7 @@ Most travel platforms are booking-first — pushing hotel listings and flights w
 
 ## ⚡ Core Platform Capabilities
 
-### 1. 🔍 Pan-India Destination Discovery (50+ Destinations)
+### 1. 🔍 Pan-India Destination Discovery (40+ Destinations)
 - Curated across **16 States & Union Territories**: Uttarakhand, Himachal Pradesh, Jammu & Kashmir, Ladakh, Rajasthan, Kerala, Goa, Karnataka, Tamil Nadu, Maharashtra, Uttar Pradesh, Punjab, West Bengal, Sikkim, Meghalaya, and Andaman & Nicobar.
 - Filter by dynamic categories: `❄️ Snow & Skiing`, `🏰 Royal Heritage`, `🌴 Beaches & Coast`, `☕ Tea Estates & Hills`, `🛶 Lakes & Backwaters`, `🕉️ Sacred Ghats`, and `🎒 Adventure`.
 - Local high-resolution landmark photography and verified geographic elevation metadata.
@@ -95,7 +95,7 @@ A transparent, explainable composite score calculated using calibrated environme
       ┌────────────────────┐  ┌────────────────────┐  ┌────────────────────┐
       │ Destination Model  │  │ Raahi Score™ Engine│  │ Grounded Assistant │
       │  & SQLite Store    │  │ (Multi-Profile ML) │  │ (Telemetry Ground) │
-      │  50+ Curated Places│  │ Temp, Fog, AQI, Vis│  │ Context Injection  │
+      │  40+ Curated Places│  │ Temp, Fog, AQI, Vis│  │ Context Injection  │
       └────────────────────┘  └────────────────────┘  └────────────────────┘
                  │                       │                       │
                  └───────────────────────┼───────────────────────┘
@@ -133,7 +133,7 @@ cd backend
 python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python seed_data.py       # Seeds 50 destinations across 16 states
+python seed_data.py       # Seeds 40+ destinations across 16 states
 uvicorn app.main:app --reload --port 8000
 ```
 Backend API interactive documentation will be accessible at: `http://localhost:8000/docs`
