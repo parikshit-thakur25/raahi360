@@ -1,0 +1,103 @@
+"""Pydantic schemas for Weather, Telemetry, and Raahi Scores."""
+
+from datetime import datetime
+from typing import Any
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class HourlyForecastItem(BaseModel):
+    time: str
+    temperature_c: float
+    feels_like_c: float | None = None
+    precipitation_prob_pct: float
+    snowfall_cm: float | None = 0.0
+    visibility_m: float
+    weather_code: int
+    weather_condition: str
+    weather_icon: str
+
+
+class DailyForecastItem(BaseModel):
+    date: str
+    day_name: str
+    temp_min_c: float
+    temp_max_c: float
+    rain_prob_pct: float
+    snow_prob_pct: float
+    precipitation_sum_mm: float
+    weather_code: int
+    weather_condition: str
+    weather_icon: str
+    sunrise: str | None = None
+    sunset: str | None = None
+
+
+class CurrentWeatherResponse(BaseModel):
+    temperature_c: float
+    feels_like_c: float
+    humidity_pct: int
+    wind_speed_kmh: float
+    wind_direction_deg: int | None = None
+    pressure_hpa: int | None = None
+    visibility_m: float
+    fog_condition: str
+    is_dense_fog_warning: bool = False
+    weather_condition: str
+    weather_code: int | None = None
+    weather_icon: str
+    rain_1h_mm: float = 0.0
+    snow_1h_mm: float = 0.0
+    rain_probability_pct: float = 0.0
+    snow_probability_pct: float = 0.0
+    sunrise: str | None = None
+    sunset: str | None = None
+    source: str
+    observed_at: str
+
+
+class AirQualityResponse(BaseModel):
+    aqi: int
+    pm25: float
+    pm10: float
+    category: str
+    health_recommendation: str
+    source: str
+    observed_at: str
+
+
+class ForecastResponse(BaseModel):
+    daily: list[DailyForecastItem]
+    hourly_24h: list[HourlyForecastItem]
+    source: str
+    fetched_at: str
+
+
+class FactorBreakdown(BaseModel):
+    score: int
+    weight: float
+    label: str
+    description: str
+    status: str  # positive, neutral, warning
+
+
+class RaahiScoreResponse(BaseModel):
+    destination_id: str
+    destination_name: str
+    destination_slug: str
+    overall_score: int
+    category: str  # Highly Suitable, Generally Suitable, Mixed Conditions, Unfavourable
+    preference_profile: str
+    factors: dict[str, FactorBreakdown]
+    key_reasons: list[str]
+    missing_data: list[str] = Field(default_factory=list)
+    calculated_at: str
+    disclaimer: str = "Raahi Score is a travel suitability indicator, not a guarantee of safety or local transit conditions."
+
+
+class DestinationIntelligenceResponse(BaseModel):
+    destination: Any
+    weather: CurrentWeatherResponse
+    air_quality: AirQualityResponse
+    forecast: ForecastResponse
+    raahi_score: RaahiScoreResponse
+    advisories: list[dict[str, Any]] = Field(default_factory=list)
