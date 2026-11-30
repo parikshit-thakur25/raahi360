@@ -460,6 +460,30 @@ DESTINATIONS_DATA = [
     # 3. JAMMU & KASHMIR & LADAKH
     # ==========================================
     {
+        "name": "Vaishno Devi",
+        "slug": "vaishno-devi",
+        "state": "Jammu & Kashmir",
+        "region": "Trikuta Hills, Jammu",
+        "latitude": 33.0308,
+        "longitude": 74.9490,
+        "elevation_meters": 1585,
+        "description": "One of the most revered and spiritually celebrated pilgrimage shrines in India, located at the sacred Trikuta Mountains in Katra, Jammu & Kashmir. Millions of devotees undertake the holy 13 km yatra trek from Katra basecamp to the illuminated Bhawan to seek the divine blessings of Mata Vaishno Devi.",
+        "short_description": "Revered holy shrine situated atop the sacred Trikuta Mountains in Katra, Jammu.",
+        "photos": [
+            "/images/destinations/vaishno-devi.jpg",
+            "https://images.unsplash.com/photo-1597074866923-dc0589150358?w=1200&q=80"
+        ],
+        "tags": ["pilgrimage", "spiritual", "hills", "heritage", "family"],
+        "seasonal_info": {
+            "best_months": ["March", "April", "May", "September", "October", "November"],
+            "peak_season": ["March", "April", "October", "November"],
+            "avoid_months": ["July", "August"],
+            "summer": "Pleasant mountain weather with clear trekking conditions (18°C to 30°C)",
+            "monsoon": "Humid with intermittent mountain rains along the Katra-Bhawan trail",
+            "winter": "Cold crisp evenings with occasional snowfall at Bhawan and Bhairon Ghati (2°C to 14°C)"
+        }
+    },
+    {
         "name": "Srinagar",
         "slug": "srinagar",
         "state": "Jammu & Kashmir",
