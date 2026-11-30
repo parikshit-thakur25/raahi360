@@ -57,29 +57,51 @@ export function LandingPage() {
   return (
     <div className="space-y-12 pb-12">
       {/* --- HERO SECTION WITH LIVE NEON & GLASS SEARCH --- */}
-      <section className="relative min-h-[64vh] flex items-center justify-center text-white px-4 sm:px-6 lg:px-8 py-12 overflow-hidden">
+      <section className="relative min-h-[64vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 overflow-hidden">
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           {/* Headline */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-950/60 text-cyan-300 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)] mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <div
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-1 transition-all ${
+                isDark
+                  ? 'bg-cyan-950/60 text-cyan-300 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
+                  : 'bg-blue-50 text-blue-700 border border-blue-200/90 shadow-xs'
+              }`}
+            >
+              <Sparkles className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
               Pan-India Travel & Weather Intelligence
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
+            <h1
+              className={`text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] ${
+                isDark ? 'text-white' : 'text-slate-900'
+              }`}
+            >
               Smart Travel Planner & <br />
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+              <span
+                className={
+                  isDark
+                    ? 'bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)]'
+                    : 'bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-700 bg-clip-text text-transparent'
+                }
+              >
                 Weather Analytics for India
               </span>
             </h1>
-            <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+            <p
+              className={`text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed ${
+                isDark ? 'text-slate-300 font-normal' : 'text-slate-700 font-medium'
+              }`}
+            >
               Calculate live driving distance from your location, view real-time Open-Meteo weather forecasts, fog alerts, and travel suitability scores for 50+ Indian destinations.
             </p>
           </div>
 
           {/* Origin Location Selector Strip */}
           <div className="flex items-center justify-center gap-2 pt-1">
-            <span className="text-xs text-slate-400 font-medium">Your Starting Point:</span>
+            <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+              Your Starting Point:
+            </span>
             <OriginSelector />
           </div>
 
