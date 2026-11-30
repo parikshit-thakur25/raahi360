@@ -1,7 +1,7 @@
 # 🧭 Raahi360 — Travel Intelligence Platform
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/parikshit-thakur25/raahi360/main/frontend/public/images/destinations/manali.jpg" alt="Raahi360 Banner" width="100%" style="border-radius: 12px; max-height: 380px; object-fit: cover;" />
+  <img src="https://raw.githubusercontent.com/parikshit-thakur25/raahi360/main/raahi360-ui.png" alt="Raahi360 Platform Interface" width="100%" style="border-radius: 12px; max-height: 480px; object-fit: cover;" />
 </p>
 
 <p align="center">
