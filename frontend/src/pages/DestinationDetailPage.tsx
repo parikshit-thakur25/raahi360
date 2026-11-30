@@ -119,7 +119,7 @@ export function DestinationDetailPage() {
 
   const photos = destination.photos && destination.photos.length > 0
     ? destination.photos
-    : ['https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80'];
+    : [`/images/destinations/${destination.slug}.jpg`];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 pb-20">
@@ -149,6 +149,13 @@ export function DestinationDetailPage() {
             src={photos[activePhotoIdx]}
             alt={destination.name}
             className="w-full h-full object-cover"
+            onError={(e) => {
+              const target = e.currentTarget;
+              const fallback = `/images/destinations/${destination.slug}.jpg`;
+              if (target.src !== fallback) {
+                target.src = fallback;
+              }
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20" />
 

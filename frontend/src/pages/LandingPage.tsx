@@ -44,7 +44,7 @@ export function LandingPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 backdrop-blur-md shadow-xs">
             <span className="flex h-2 w-2 rounded-full bg-teal-400 animate-pulse" />
             <span className="text-xs font-semibold uppercase tracking-wider text-teal-300">
-              Himalayan Intelligence Platform
+              Pan-India Travel Intelligence Platform
             </span>
           </div>
 
@@ -57,7 +57,7 @@ export function LandingPage() {
               </span>
             </h1>
             <p className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
-              Explore destinations, understand upcoming conditions and make smarter travel decisions with AI-powered travel intelligence.
+              Explore destinations across India, understand real-time weather, visibility, fog, air quality, and make data-driven travel decisions.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export function LandingPage() {
             <Link to="/explore" className="w-full sm:w-auto">
               <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold shadow-lg shadow-blue-600/30">
                 <Compass className="w-5 h-5 mr-1" />
-                Explore 29 Destinations
+                Explore 50+ Destinations
               </Button>
             </Link>
             <Link to="/trip-planner" className="w-full sm:w-auto">
@@ -82,7 +82,7 @@ export function LandingPage() {
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
               <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">Question 1</span>
               <p className="text-sm font-semibold text-white mt-1">Where should I travel?</p>
-              <p className="text-xs text-slate-400 mt-1">Himalayan discovery matched to current conditions.</p>
+              <p className="text-xs text-slate-400 mt-1">Pan-India discovery matched to current conditions and seasonal trends.</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
               <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Question 2</span>
@@ -92,7 +92,7 @@ export function LandingPage() {
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 backdrop-blur-xs">
               <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">Question 3</span>
               <p className="text-sm font-semibold text-white mt-1">Are conditions suitable?</p>
-              <p className="text-xs text-slate-400 mt-1">Raahi Score aggregating fog, snow, AQI & warnings.</p>
+              <p className="text-xs text-slate-400 mt-1">Transparent Raahi Score aggregating weather, fog, AQI & advisories.</p>
             </div>
           </div>
         </div>
@@ -102,9 +102,9 @@ export function LandingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xl grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">29</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Himalayan Destinations</p>
-            <p className="text-[11px] text-slate-400">UK, HP & Jammu-Kashmir</p>
+            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">50+</div>
+            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Curated Destinations</p>
+            <p className="text-[11px] text-slate-400">16 States & UTs across India</p>
           </div>
           <div>
             <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 tracking-tight">100%</div>
@@ -117,30 +117,30 @@ export function LandingPage() {
             <p className="text-[11px] text-slate-400">Suitability indicator</p>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">3</div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Verified Data Sources</p>
-            <p className="text-[11px] text-slate-400">OWM, Open-Meteo & IMD</p>
+            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Live</div>
+            <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Real-time Telemetry</p>
+            <p className="text-[11px] text-slate-400">Open-Meteo & IMD models</p>
           </div>
         </div>
       </section>
 
-      {/* --- FEATURED HIMALAYAN DESTINATIONS --- */}
+      {/* --- FEATURED DESTINATIONS --- */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-              Initial Regional Coverage
+              Diverse Regional Coverage
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-              Popular Himalayan Destinations
+              Top Tourist Destinations Across India
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              Covering Uttarakhand, Himachal Pradesh, and Jammu & Kashmir with full elevation and seasonal telemetry.
+              From snow-capped Himalayan peaks to Rajasthan deserts, Kerala backwaters, Goan coasts, and Eastern hills.
             </p>
           </div>
           <Link to="/explore">
             <Button variant="outline" size="sm" className="font-semibold whitespace-nowrap">
-              View All 29 Places
+              Explore All 50+ Places
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>

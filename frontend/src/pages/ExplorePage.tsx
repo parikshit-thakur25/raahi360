@@ -63,10 +63,10 @@ export function ExplorePage() {
           Destination Discovery
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Explore Himalayan Destinations
+          Explore Destinations Across India
         </h1>
         <p className="text-sm sm:text-base text-slate-500 max-w-2xl">
-          Browse verified destinations across Uttarakhand, Himachal Pradesh, and Jammu & Kashmir with geographic and seasonal intelligence.
+          Browse verified tourist destinations across 16 states — from the snowy Himalayas and Rajasthani forts to Kerala backwaters, Western Ghats, and tropical coastlines.
         </p>
       </div>
 

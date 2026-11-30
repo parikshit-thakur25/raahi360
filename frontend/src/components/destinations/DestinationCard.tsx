@@ -7,7 +7,11 @@ import { formatElevation, formatTag, truncateText } from '../../utils/formatters
 export function DestinationCard({ destination }: { destination: Destination }) {
   const photo = destination.photos && destination.photos.length > 0
     ? destination.photos[0]
-    : 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80';
+    : `/images/destinations/${destination.slug}.jpg`;
+
+  const fallbackPhoto = destination.photos && destination.photos.length > 1
+    ? destination.photos[1]
+    : `/images/destinations/${destination.slug}.jpg`;
 
   return (
     <div className="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col h-full">
@@ -18,6 +22,12 @@ export function DestinationCard({ destination }: { destination: Destination }) {
           alt={destination.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           loading="lazy"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (target.src !== fallbackPhoto) {
+              target.src = fallbackPhoto;
+            }
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 

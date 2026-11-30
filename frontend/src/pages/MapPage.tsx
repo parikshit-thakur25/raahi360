@@ -21,77 +21,80 @@ const customMarkerIcon = (color: string) =>
   });
 
 export function MapPage() {
-  const { destinations, loading } = useDestinations({ limit: 50 });
+  const { destinations, loading } = useDestinations({ limit: 100 });
   const [selectedState, setSelectedState] = useState('');
 
   const filtered = selectedState
     ? destinations.filter(d => d.state === selectedState)
     : destinations;
 
+  // Extract all unique states from destinations
+  const availableStates = Array.from(new Set(destinations.map(d => d.state))).sort();
+
   const getStateColor = (state: string) => {
-    if (state === 'Uttarakhand') return '#3B82F6';
-    if (state === 'Himachal Pradesh') return '#14B8A6';
-    return '#F59E0B'; // Jammu & Kashmir
+    switch (state) {
+      case 'Uttarakhand': return '#3B82F6';
+      case 'Himachal Pradesh': return '#0EA5E9';
+      case 'Jammu & Kashmir': return '#6366F1';
+      case 'Ladakh': return '#8B5CF6';
+      case 'Rajasthan': return '#F59E0B';
+      case 'Goa': return '#10B981';
+      case 'Kerala': return '#059669';
+      case 'Karnataka': return '#14B8A6';
+      case 'Tamil Nadu': return '#0D9488';
+      case 'Maharashtra': return '#EA580C';
+      case 'Uttar Pradesh': return '#E11D48';
+      case 'Punjab': return '#D97706';
+      case 'West Bengal': return '#9333EA';
+      case 'Sikkim': return '#7C3AED';
+      case 'Meghalaya': return '#2563EB';
+      case 'Andaman & Nicobar': return '#06B6D4';
+      default: return '#3B82F6';
+    }
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 pb-20">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 mb-1">
             <Compass className="w-3.5 h-3.5" />
             Geospatial Intelligence
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Interactive Himalayan Destination Map
+            Interactive Pan-India Destination Map
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
-            Click any pin to inspect elevation, region, and launch the real-time condition dashboard.
+            Click any pin across India to inspect elevation, region, and launch the real-time condition dashboard.
           </p>
         </div>
 
-        {/* State filter buttons */}
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setSelectedState('')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              !selectedState ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'
-            }`}
+        {/* State filter selector */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="state-filter" className="text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+            Filter Region:
+          </label>
+          <select
+            id="state-filter"
+            value={selectedState}
+            onChange={(e) => setSelectedState(e.target.value)}
+            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            All (29)
-          </button>
-          <button
-            onClick={() => setSelectedState('Uttarakhand')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              selectedState === 'Uttarakhand' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            Uttarakhand
-          </button>
-          <button
-            onClick={() => setSelectedState('Himachal Pradesh')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              selectedState === 'Himachal Pradesh' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            Himachal
-          </button>
-          <button
-            onClick={() => setSelectedState('Jammu & Kashmir')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              selectedState === 'Jammu & Kashmir' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            J&K
-          </button>
+            <option value="">All Regions ({destinations.length} Destinations)</option>
+            {availableStates.map(st => (
+              <option key={st} value={st}>
+                {st} ({destinations.filter(d => d.state === st).length})
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
       {/* Map Canvas Container */}
-      <div className="h-[600px] w-full rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs relative">
+      <div className="h-[650px] w-full rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs relative">
         <MapContainer
-          center={[32.0, 77.0]}
-          zoom={7}
+          center={[22.5, 79.5]}
+          zoom={5}
           scrollWheelZoom={true}
           style={{ height: '100%', width: '100%' }}
         >

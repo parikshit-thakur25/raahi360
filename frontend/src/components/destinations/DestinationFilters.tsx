@@ -35,7 +35,7 @@ export function DestinationFilters({
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            All States (29)
+            All States ({states.length || 'All'})
           </button>
           {states.map(state => (
             <button
