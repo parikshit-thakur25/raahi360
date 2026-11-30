@@ -24,16 +24,13 @@ export function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A1628]/95 backdrop-blur-md border-b border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
-            <Compass className="w-5 h-5 text-white" />
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:bg-blue-500 transition-colors">
+            <MapPin className="w-4 h-4" />
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl font-bold text-white tracking-tight">Raahi</span>
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent">360</span>
-            </div>
-            <p className="text-[10px] text-slate-400 font-medium uppercase tracking-wider hidden sm:block">Travel Intelligence</p>
+          <div className="flex items-baseline">
+            <span className="text-xl font-bold tracking-tight text-white">Raahi</span>
+            <span className="text-xl font-extrabold text-blue-400">360</span>
           </div>
         </Link>
 

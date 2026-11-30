@@ -42,21 +42,12 @@ export function DestinationCard({ destination }: { destination: Destination }) {
             {destination.state}
           </span>
 
-          <div className="flex items-center gap-1.5">
-            {distance.km > 0 && (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-950/85 backdrop-blur-md text-blue-200 border border-blue-400/30 shadow-xs flex items-center gap-1">
-                <Navigation className="w-3 h-3 text-blue-400" />
-                {distance.formatted}
-              </span>
-            )}
-
-            {destination.elevation_meters && (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/85 backdrop-blur-md text-teal-300 border border-teal-500/20 shadow-xs flex items-center gap-1">
-                <Mountain className="w-3 h-3 text-teal-400" />
-                {formatElevation(destination.elevation_meters)}
-              </span>
-            )}
-          </div>
+          {distance.km > 0 && (
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-950/85 backdrop-blur-md text-blue-200 border border-blue-400/30 shadow-xs flex items-center gap-1">
+              <Navigation className="w-3 h-3 text-blue-400" />
+              {distance.formatted}
+            </span>
+          )}
         </div>
 
         {/* Title over bottom of photo */}

@@ -16,15 +16,6 @@ import { OriginSelector } from '../components/common/OriginSelector';
 import { destinationApi } from '../services/destinationApi';
 import type { Destination } from '../types/destination';
 
-const QUICK_CATEGORIES = [
-  { label: '❄️ Snow & Skiing', tag: 'snow' },
-  { label: '🏰 Royal Heritage', tag: 'heritage' },
-  { label: '🌴 Beaches & Coast', tag: 'beach' },
-  { label: '☕ Hill Stations', tag: 'hill_station' },
-  { label: '🛶 Lakes & Backwaters', tag: 'lake' },
-  { label: '🕉️ Sacred Ghats', tag: 'spiritual' },
-];
-
 export function LandingPage() {
   const [featuredDestinations, setFeaturedDestinations] = useState<Destination[]>([]);
   const [loading, setLoading] = useState(true);
@@ -98,20 +89,6 @@ export function LandingPage() {
               </Button>
             </div>
           </form>
-
-          {/* Quick Category Filters */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <span className="text-xs text-slate-400 font-medium mr-1">Categories:</span>
-            {QUICK_CATEGORIES.map(cat => (
-              <Link
-                key={cat.tag}
-                to={`/explore?tag=${cat.tag}`}
-                className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all"
-              >
-                {cat.label}
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -154,9 +154,9 @@ export function DestinationDetailPage() {
               <Navigation className="w-4 h-4" />
             </div>
             <div>
-              <span>Distance from <strong>{origin.name}</strong> to {destination.name}: </span>
+              <span>Road distance from <strong>{origin.name}</strong> to {destination.name}: </span>
               <strong className="text-blue-600 font-bold text-sm ml-1">{distance.formatted}</strong>
-              <span className="text-slate-400 ml-1.5">({distance.driveTime})</span>
+              <span className="text-slate-500 font-medium ml-1.5">({distance.driveTime})</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -206,12 +206,6 @@ export function DestinationDetailPage() {
               <MapPin className="w-3.5 h-3.5 text-blue-400" />
               {destination.state}
             </span>
-            {destination.elevation_meters && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 backdrop-blur-md text-teal-300 border border-teal-500/20 flex items-center gap-1">
-                <Mountain className="w-3.5 h-3.5 text-teal-400" />
-                {formatElevation(destination.elevation_meters)}
-              </span>
-            )}
           </div>
         </div>
 
