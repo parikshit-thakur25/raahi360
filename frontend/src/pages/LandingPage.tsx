@@ -58,16 +58,8 @@ export function LandingPage() {
   return (
     <div className="space-y-16 pb-20">
       {/* --- HERO SECTION --- */}
-      <section className="relative min-h-[75vh] flex items-center justify-center bg-[#0A1628] text-white px-4 sm:px-6 lg:px-8 py-16 overflow-hidden border-b border-slate-800">
+      <section className="relative min-h-[70vh] flex items-center justify-center bg-[#0A1628] text-white px-4 sm:px-6 lg:px-8 py-16 overflow-hidden border-b border-slate-800">
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-          {/* Student Project Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-blue-400" />
-            <span className="text-xs font-medium text-slate-300">
-              B.Tech Computer Science Project • By <strong className="text-white font-semibold">Parikshit Thakur</strong>
-            </span>
-          </div>
-
           {/* Headline */}
           <div className="space-y-3">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
