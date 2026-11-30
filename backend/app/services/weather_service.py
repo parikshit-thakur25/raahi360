@@ -1,6 +1,7 @@
 """Weather service managing real-time telemetry, database caching, and forecasts."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+import math
 from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -231,23 +232,62 @@ class WeatherService:
     ) -> ForecastResponse:
         elev = destination.elevation_meters or 1800
         base_temp = 22.0 - (elev / 1000.0) * 6.5
-        daily = [
-            DailyForecastItem(
-                date=datetime.now().strftime("%Y-%m-%d"),
-                day_name="Today",
-                temp_min_c=round(base_temp - 5, 1),
-                temp_max_c=round(base_temp + 4, 1),
-                rain_prob_pct=10.0,
-                snow_prob_pct=20.0 if elev > 2500 else 0.0,
-                precipitation_sum_mm=0.0,
-                weather_code=0,
-                weather_condition="Mainly clear",
-                weather_icon="sun",
+        now = datetime.now()
+
+        daily: list[DailyForecastItem] = []
+        for i in range(7):
+            day_date = now + timedelta(days=i)
+            variation = ((i * 3) % 5) - 2.0
+            t_min = round(base_temp - 5.0 + variation * 0.5, 1)
+            t_max = round(base_temp + 4.0 + variation * 0.7, 1)
+            day_name = "Today" if i == 0 else day_date.strftime("%a")
+            snow_prob = 25.0 if elev > 2500 else 0.0
+            rain_prob = 10.0 if elev <= 2500 else 5.0
+            cond = "Mainly clear"
+            icon = "sun"
+            if snow_prob > 20:
+                cond = "Light snow chances"
+                icon = "snow"
+            elif rain_prob > 15:
+                cond = "Partly cloudy"
+                icon = "cloud-sun"
+
+            daily.append(
+                DailyForecastItem(
+                    date=day_date.strftime("%Y-%m-%d"),
+                    day_name=day_name,
+                    temp_min_c=t_min,
+                    temp_max_c=t_max,
+                    rain_prob_pct=rain_prob,
+                    snow_prob_pct=snow_prob,
+                    precipitation_sum_mm=0.0,
+                    weather_code=0 if icon == "sun" else 1,
+                    weather_condition=cond,
+                    weather_icon=icon,
+                )
             )
-        ]
+
+        hourly: list[HourlyForecastItem] = []
+        for h in range(24):
+            hour_angle = (h - 5) * (2 * math.pi / 24)
+            h_temp = round(base_temp + 3.5 * math.sin(hour_angle - math.pi / 4), 1)
+            hourly.append(
+                HourlyForecastItem(
+                    time=f"{h:02d}:00",
+                    temperature_c=h_temp,
+                    feels_like_c=round(h_temp - 1.0, 1),
+                    precipitation_prob_pct=10.0,
+                    snowfall_cm=0.0,
+                    visibility_m=10000.0,
+                    weather_code=0,
+                    weather_condition="Clear sky",
+                    weather_icon="sun",
+                )
+            )
+
         return ForecastResponse(
             daily=daily,
-            hourly_24h=[],
+            hourly_24h=hourly,
             source="Elevation Topographical Baseline",
             fetched_at=now_str,
         )

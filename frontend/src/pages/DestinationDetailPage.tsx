@@ -112,10 +112,10 @@ export function DestinationDetailPage() {
 
   // Raahi score color mapping
   const getScoreColorClass = (score: number) => {
-    if (score >= 80) return 'text-emerald-500 border-emerald-500 bg-emerald-50';
-    if (score >= 60) return 'text-blue-500 border-blue-500 bg-blue-50';
-    if (score >= 40) return 'text-amber-500 border-amber-500 bg-amber-50';
-    return 'text-rose-500 border-rose-500 bg-rose-50';
+    if (score >= 80) return isDark ? 'text-emerald-400 border-emerald-500/50 bg-emerald-500/10' : 'text-emerald-600 border-emerald-500 bg-emerald-50';
+    if (score >= 60) return isDark ? 'text-cyan-400 border-cyan-500/50 bg-cyan-500/10' : 'text-blue-600 border-blue-500 bg-blue-50';
+    if (score >= 40) return isDark ? 'text-amber-400 border-amber-500/50 bg-amber-500/10' : 'text-amber-600 border-amber-500 bg-amber-50';
+    return isDark ? 'text-rose-400 border-rose-500/50 bg-rose-500/10' : 'text-rose-600 border-rose-500 bg-rose-50';
   };
 
   const getScoreBadgeVariant = (score: number) => {
@@ -217,6 +217,12 @@ export function DestinationDetailPage() {
               <MapPin className="w-3.5 h-3.5 text-blue-400" />
               {destination.state}
             </span>
+            {destination.elevation_meters && (
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 backdrop-blur-md text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
+                <Mountain className="w-3.5 h-3.5 text-cyan-400" />
+                {destination.elevation_meters.toLocaleString()}m
+              </span>
+            )}
           </div>
         </div>
 
@@ -224,15 +230,15 @@ export function DestinationDetailPage() {
         <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
+              <span className="text-xs font-bold text-cyan-500 uppercase tracking-wider">
                 {destination.region || destination.state}
               </span>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 {destination.name}
               </h1>
             </div>
 
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               {destination.description || destination.short_description}
             </p>
 
@@ -311,267 +317,448 @@ export function DestinationDetailPage() {
         </div>
       </div>
 
-      {/* --- TRAVEL SUITABILITY SCORE --- */}
+      {/* --- UNIFIED TRAVEL INTELLIGENCE & TELEMETRY ENGINE (2-COLUMN GRID) --- */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left Column (7 cols): Travel Suitability Diagnostics */}
+        <section
+          className={`lg:col-span-7 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
+            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          }`}
+        >
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-slate-800">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Gauge className="w-5 h-5 text-cyan-400" />
+                  <h2 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    Travel Suitability Diagnostic
+                  </h2>
+                </div>
+                <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                  Dynamic multi-factor evaluation based on real-time meteorological feeds.
+                </p>
+              </div>
+
+              {/* Preference Profile Selector */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {PREFERENCE_PROFILES.map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => setProfile(p.id)}
+                    className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                      profile === p.id
+                        ? isDark
+                          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.3)]'
+                          : 'bg-slate-900 text-white shadow-xs'
+                        : isDark
+                        ? 'bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    <span>{p.icon}</span>
+                    <span>{p.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Score Dial + Factor Progress Bars */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              {/* Circular Gauge */}
+              <div className="sm:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl border text-center space-y-2 bg-slate-500/5 border-slate-200/60 dark:border-slate-800">
+                <div className={`w-28 h-28 rounded-full border-8 flex flex-col items-center justify-center transition-all ${getScoreColorClass(raahi_score.overall_score)}`}>
+                  <span className="text-3xl font-black tracking-tight">{raahi_score.overall_score}</span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">out of 100</span>
+                </div>
+                <div>
+                  <div className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                    {raahi_score.category}
+                  </div>
+                  <div className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    Profile: {profile.replace('_', ' ')}
+                  </div>
+                </div>
+              </div>
+
+              {/* Factors Sub-score breakdown */}
+              <div className="sm:col-span-7 space-y-2.5">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                  Scoring Factor Telemetry
+                </span>
+                {raahi_score.factors && Object.entries(raahi_score.factors).map(([key, f]) => {
+                  const pct = Math.max(0, Math.min(100, f.score));
+                  return (
+                    <div key={key} className="space-y-1">
+                      <div className="flex justify-between items-center text-xs">
+                        <span className={`font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                          {f.label || key.replace('_', ' ')}
+                        </span>
+                        <span className={`font-bold ${pct >= 75 ? 'text-emerald-500' : pct >= 50 ? 'text-cyan-400' : 'text-amber-500'}`}>
+                          {pct}/100
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            pct >= 75
+                              ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                              : pct >= 50
+                              ? 'bg-gradient-to-r from-blue-500 to-cyan-400'
+                              : 'bg-gradient-to-r from-amber-500 to-rose-400'
+                          }`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Condition Verdicts */}
+          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              Active Road & Condition Verdicts
+            </span>
+            <div className="space-y-2">
+              {raahi_score.key_reasons.map((reason, i) => (
+                <div
+                  key={i}
+                  className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs leading-relaxed ${
+                    isDark
+                      ? 'bg-slate-900/60 border-slate-800/80 text-slate-300'
+                      : 'bg-slate-50 border-slate-200/60 text-slate-700'
+                  }`}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
+                  <span>{reason}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Right Column (5 cols): Atmospheric Telemetry & Air Quality */}
+        <section
+          className={`lg:col-span-5 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
+            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          }`}
+        >
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b pb-4 border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <Wind className="w-5 h-5 text-cyan-400" />
+                <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  Atmospheric & AQI Telemetry
+                </h3>
+              </div>
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Sensor
+              </div>
+            </div>
+
+            {/* AQI Banner */}
+            <div
+              className={`p-4 rounded-2xl border space-y-3 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    Air Quality Index
+                  </span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-3xl font-black text-cyan-400">{air_quality.aqi}</span>
+                    <span className="text-xs font-semibold text-slate-400">AQI</span>
+                  </div>
+                </div>
+                <Badge
+                  variant={air_quality.aqi <= 50 ? 'emerald' : air_quality.aqi <= 100 ? 'sky' : 'amber'}
+                  size="sm"
+                >
+                  {air_quality.category}
+                </Badge>
+              </div>
+
+              {/* PM2.5 / PM10 Strip */}
+              <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div className={`p-2 rounded-xl border ${isDark ? 'bg-slate-800/40 border-slate-700/60 text-slate-300' : 'bg-white border-slate-200 text-slate-700'}`}>
+                  <span className="text-[10px] text-slate-400 block font-medium">PM 2.5 Density</span>
+                  <span className="font-bold">{air_quality.pm25} µg/m³</span>
+                </div>
+                <div className={`p-2 rounded-xl border ${isDark ? 'bg-slate-800/40 border-slate-700/60 text-slate-300' : 'bg-white border-slate-200 text-slate-700'}`}>
+                  <span className="text-[10px] text-slate-400 block font-medium">PM 10 Density</span>
+                  <span className="font-bold">{air_quality.pm10} µg/m³</span>
+                </div>
+              </div>
+
+              <p className={`text-[11px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                {air_quality.health_recommendation}
+              </p>
+            </div>
+
+            {/* 4 Sensor Reading Blocks */}
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
+                  <Droplets className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Humidity</span>
+                </div>
+                <div className={`text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {weather.humidity_pct}%
+                </div>
+              </div>
+
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
+                  <Wind className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Wind Velocity</span>
+                </div>
+                <div className={`text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {weather.wind_speed_kmh} km/h
+                </div>
+              </div>
+
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
+                  <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Highway Visibility</span>
+                </div>
+                <div className={`text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {weather.visibility_m >= 1000 ? `${(weather.visibility_m / 1000).toFixed(1)} km` : `${weather.visibility_m} m`}
+                </div>
+              </div>
+
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Solar Window</span>
+                </div>
+                <div className={`text-xs font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {weather.sunrise || '06:30'} — {weather.sunset || '18:15'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+            <span>Elevation: {destination.elevation_meters ? `${destination.elevation_meters.toLocaleString()} m` : 'Sea level'}</span>
+            <span className="text-cyan-400 font-medium">Open-Meteo High-Res</span>
+          </div>
+        </section>
+      </div>
+
+      {/* --- 7-DAY OUTLOOK & 24-HOUR PROGRESSION --- */}
       <section
-        className={`rounded-3xl border p-6 sm:p-8 space-y-6 ${
+        className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
           isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
         }`}
       >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-100 dark:border-slate-800">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Travel Suitability Score
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Calculated from current weather, air quality, visibility, and precipitation.
+            <div className="flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-cyan-400" />
+              <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                7-Day Meteorological Outlook
+              </h3>
+            </div>
+            <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              Daily temperature boundaries, precipitation odds, and atmospheric state.
             </p>
           </div>
-
-          {/* Profile Switcher Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {PREFERENCE_PROFILES.map(p => (
-              <button
-                key={p.id}
-                onClick={() => setProfile(p.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                  profile === p.id
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                <span>{p.icon}</span>
-                <span>{p.label}</span>
-              </button>
-            ))}
-          </div>
+          <span className="text-xs font-semibold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 w-fit">
+            7-Day Synoptic Forecast
+          </span>
         </div>
 
-        {/* Score & Highlights */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Main Score Dial Card */}
-          <div className="lg:col-span-4 p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-3">
-            <div className="relative inline-flex items-center justify-center">
-              <div className={`w-32 h-32 rounded-full border-8 flex flex-col items-center justify-center ${getScoreColorClass(raahi_score.overall_score)}`}>
-                <span className="text-4xl font-black tracking-tight">{raahi_score.overall_score}</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">out of 100</span>
-              </div>
-            </div>
-
-            <div>
-              <div className="text-base font-bold text-slate-900">{raahi_score.category}</div>
-              <p className="text-xs text-slate-500 mt-0.5">
-                For {profile.replace('_', ' ')} travel
-              </p>
-            </div>
-          </div>
-
-          {/* Current Conditions Summary List */}
-          <div className="lg:col-span-8 space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              Current Conditions Summary
-            </h3>
-            {raahi_score.key_reasons.length > 0 ? (
-              <div className="space-y-2">
-                {raahi_score.key_reasons.map((reason, i) => (
-                  <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                    <span>{reason}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xs text-slate-500">Conditions are normal for this season.</p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* --- 24-HOUR HOURLY TEMPERATURE CHART --- */}
-      {forecast.hourly_24h && forecast.hourly_24h.length > 0 && (
-        <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 tracking-tight">
-                24-Hour Temperature Trend
-              </h3>
-              <p className="text-xs text-slate-500">Hourly forecast progression from Open-Meteo API.</p>
-            </div>
-          </div>
-
-          <div className="h-64 w-full pt-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={forecast.hourly_24h}>
-                <defs>
-                  <linearGradient id="tempGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="time" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} unit="°C" />
-                <Tooltip
-                  formatter={(val: any) => [`${val}°C`, 'Temperature']}
-                  labelFormatter={(label) => `Time: ${label}`}
-                  contentStyle={{ backgroundColor: '#0F172A', borderRadius: '12px', border: 'none', color: '#fff', fontSize: '12px' }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="temperature_c"
-                  stroke="#3B82F6"
-                  strokeWidth={2.5}
-                  fillOpacity={1}
-                  fill="url(#tempGradient)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-      )}
-
-      {/* --- 7-DAY FORECAST CARDS --- */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-slate-900 tracking-tight">7-Day Weather Forecast</h3>
-          <span className="text-xs text-slate-500">Daily high / low & precipitation</span>
-        </div>
-
+        {/* Multi-Day Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {forecast.daily.map((day, idx) => (
             <div
               key={day.date}
-              className={`p-4 rounded-2xl border text-center space-y-2 transition-all ${
+              className={`p-3.5 rounded-2xl border text-center space-y-2 transition-all flex flex-col justify-between ${
                 idx === 0
-                  ? 'bg-blue-50/60 border-blue-200 shadow-xs'
-                  : 'bg-white border-slate-200/80 hover:border-slate-300'
+                  ? isDark
+                    ? 'bg-cyan-500/10 border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.15)]'
+                    : 'bg-blue-50/70 border-blue-200 shadow-xs'
+                  : isDark
+                  ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  : 'bg-slate-50/70 border-slate-200/80 hover:border-slate-300'
               }`}
             >
-              <div className="text-xs font-bold text-slate-700">{idx === 0 ? 'Today' : day.day_name}</div>
-              <div className="text-[11px] text-slate-400">{day.date.slice(5)}</div>
+              <div>
+                <div className={`text-xs font-bold ${idx === 0 ? 'text-cyan-400' : isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                  {idx === 0 ? 'Today' : day.day_name}
+                </div>
+                <div className="text-[10px] text-slate-400">{day.date.slice(5)}</div>
+              </div>
+
               <div className="text-2xl my-1">
-                {day.snow_prob_pct > 30 ? '❄️' : day.rain_prob_pct > 40 ? '🌧️' : '☀️'}
+                {day.snow_prob_pct > 20 ? '❄️' : day.rain_prob_pct > 30 ? '🌧️' : day.temp_max_c > 25 ? '☀️' : '⛅'}
               </div>
-              <div className="text-sm font-extrabold text-slate-900">
-                {day.temp_max_c}° <span className="text-xs font-medium text-slate-400">/ {day.temp_min_c}°</span>
+
+              <div>
+                <div className={`text-sm font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  {day.temp_max_c}° <span className="text-xs font-normal text-slate-400">/ {day.temp_min_c}°</span>
+                </div>
+                <div className={`text-[10px] font-medium mt-0.5 line-clamp-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                  {day.weather_condition}
+                </div>
               </div>
-              <div className="text-[11px] font-medium text-slate-500 line-clamp-1">
-                {day.weather_condition}
+
+              <div className="pt-1">
+                {day.snow_prob_pct > 0 ? (
+                  <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-400 border border-teal-500/30">
+                    {Math.round(day.snow_prob_pct)}% snow
+                  </span>
+                ) : day.rain_prob_pct > 0 ? (
+                  <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                    {Math.round(day.rain_prob_pct)}% rain
+                  </span>
+                ) : (
+                  <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-medium text-slate-400">
+                    Dry / Fair
+                  </span>
+                )}
               </div>
-              {day.snow_prob_pct > 0 ? (
-                <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">
-                  {Math.round(day.snow_prob_pct)}% snow
-                </span>
-              ) : day.rain_prob_pct > 0 ? (
-                <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
-                  {Math.round(day.rain_prob_pct)}% rain
-                </span>
-              ) : null}
             </div>
           ))}
         </div>
+
+        {/* 24-Hour Hourly Temperature Curve */}
+        {forecast.hourly_24h && forecast.hourly_24h.length > 0 && (
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>24-Hour Diurnal Temperature Trend</span>
+              <span className="text-slate-400">Degrees Celsius (°C)</span>
+            </div>
+            <div className="h-48 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={forecast.hourly_24h}>
+                  <defs>
+                    <linearGradient id="tempGradientDetail" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#06B6D4" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#06B6D4" stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#E2E8F0'} />
+                  <XAxis dataKey="time" stroke={isDark ? '#64748B' : '#94A3B8'} fontSize={10} tickLine={false} />
+                  <YAxis stroke={isDark ? '#64748B' : '#94A3B8'} fontSize={10} tickLine={false} unit="°" />
+                  <Tooltip
+                    formatter={(val: any) => [`${val}°C`, 'Temperature']}
+                    labelFormatter={(label) => `Time: ${label}`}
+                    contentStyle={{
+                      backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
+                      borderColor: isDark ? '#334155' : '#E2E8F0',
+                      borderRadius: '12px',
+                      color: isDark ? '#FFFFFF' : '#0F172A',
+                      fontSize: '11px',
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="temperature_c"
+                    stroke="#06B6D4"
+                    strokeWidth={2}
+                    fillOpacity={1}
+                    fill="url(#tempGradientDetail)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* --- WEATHER & AIR QUALITY DETAILS --- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Air Quality Card */}
-        <div
-          className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Air Quality Index (AQI)</h3>
-            <Badge variant={air_quality.aqi <= 50 ? 'emerald' : air_quality.aqi <= 100 ? 'sky' : 'amber'}>
-              {air_quality.category}
-            </Badge>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <div className="text-4xl font-black text-cyan-400">
-              {air_quality.aqi}
-              <span className="text-xs font-medium text-slate-400 ml-1">AQI</span>
-            </div>
-            <div className={`space-y-1 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-              <div><strong>PM2.5:</strong> {air_quality.pm25} µg/m³</div>
-              <div><strong>PM10:</strong> {air_quality.pm10} µg/m³</div>
-            </div>
-          </div>
-
-          <p className={`text-xs leading-relaxed p-3 rounded-xl ${isDark ? 'bg-slate-900/60 text-slate-300 border border-slate-800' : 'bg-slate-50 text-slate-600'}`}>
-            {air_quality.health_recommendation}
-          </p>
-        </div>
-
-        {/* Visibility & Atmospheric Details */}
-        <div
-          className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
-          }`}
-        >
-          <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Current Weather Details</h3>
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
-              <span className="text-xs text-slate-400 block">Humidity</span>
-              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{weather.humidity_pct}%</span>
-            </div>
-            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
-              <span className="text-xs text-slate-400 block">Wind Speed</span>
-              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{weather.wind_speed_kmh} km/h</span>
-            </div>
-            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
-              <span className="text-xs text-slate-400 block">Visibility</span>
-              <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {weather.visibility_m >= 1000 ? `${(weather.visibility_m/1000).toFixed(1)} km` : `${weather.visibility_m} m`}
-              </span>
-            </div>
-            <div className={`p-3 rounded-xl ${isDark ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-50'}`}>
-              <span className="text-xs text-slate-400 block">Sunrise / Sunset</span>
-              <span className="font-bold text-slate-900">{weather.sunrise || '06:30'} / {weather.sunset || '18:15'}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* --- BEST TIME TO VISIT --- */}
+      {/* --- SEASONAL GUIDE & BEST TIME TO VISIT --- */}
       {destination.seasonal_info && (
-        <section className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white space-y-6">
-          <div>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-              Best Time to Visit & Seasonal Guide
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Recommended travel windows and seasonal climate breakdown.
+        <section
+          className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
+            isDark ? 'glass-card border-slate-700/60 text-white' : 'bg-white border-slate-200/90 shadow-xs text-slate-900'
+          }`}
+        >
+          <div className="border-b pb-4 border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-cyan-400" />
+              <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                Best Time to Visit & Seasonal Guide
+              </h3>
+            </div>
+            <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              Recommended seasonal windows, monsoon considerations, and regional climate patterns.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Best Months to Visit</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div
+              className={`p-4 rounded-2xl border space-y-2.5 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <div className="text-xs font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                Best Months to Visit
+              </div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {(destination.seasonal_info.best_months || []).map((m: string) => (
-                  <span key={m} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span
+                    key={m}
+                    className="px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30"
+                  >
                     {m}
                   </span>
                 ))}
               </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">Monsoon / Months to Avoid</div>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {(destination.seasonal_info.avoid_months || ['None']).map((m: string) => (
-                  <span key={m} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                    {m}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-2">
-              <div className="text-xs font-bold text-blue-300 uppercase tracking-wider">Winter Season Info</div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {destination.seasonal_info.winter || 'Crisp winter weather. Light to warm clothing recommended.'}
+              <p className={`text-[11px] leading-relaxed pt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                Prime outdoor conditions with high visibility, comfortable daytime temperatures, and minimal transit disruptions.
               </p>
+            </div>
+
+            <div
+              className={`p-4 rounded-2xl border space-y-2.5 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <div className="text-xs font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                Monsoon / Months to Avoid
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {(destination.seasonal_info.avoid_months && destination.seasonal_info.avoid_months.length > 0
+                  ? destination.seasonal_info.avoid_months
+                  : ['None']
+                ).map((m: string) => (
+                  <span
+                    key={m}
+                    className="px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30"
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
+              <p className={`text-[11px] leading-relaxed pt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                Elevated precipitation risks or intense monsoon downpours. Mountain highways may experience reduced traction.
+              </p>
+            </div>
+
+            <div
+              className={`p-4 rounded-2xl border space-y-2.5 ${
+                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+              }`}
+            >
+              <div className="text-xs font-bold text-cyan-500 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-cyan-500" />
+                Winter Season Info & Gear
+              </div>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                {destination.seasonal_info.winter || 'Crisp winter weather. Light to warm thermal clothing recommended for mountain evenings.'}
+              </p>
+              <div className="text-[11px] text-slate-400 pt-1">
+                Pack layered woolens and windbreakers for elevation drops.
+              </div>
             </div>
           </div>
         </section>

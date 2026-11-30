@@ -76,6 +76,10 @@ class RaahiScoreService:
         profile: str = "general",
     ) -> RaahiScoreResponse:
         """Compute the Raahi Score (0-100) with full factor breakdown."""
+        if isinstance(advisories, str):
+            profile = advisories
+            advisories = None
+
         weights = cls.PROFILE_WEIGHTS.get(profile, cls.PROFILE_WEIGHTS["general"])
         reasons: list[str] = []
         factors: dict[str, FactorBreakdown] = {}
@@ -203,7 +207,7 @@ class RaahiScoreService:
         )
 
         # 5. Travel Advisories & Accessibility (0-100)
-        active_advisories = advisories or []
+        active_advisories = [a for a in (advisories or []) if isinstance(a, dict)]
         if any(a.get("severity") in ("severe", "high") for a in active_advisories):
             adv_sub = 25
             reasons.append("Active weather or road warning issued by authorities for this destination.")
