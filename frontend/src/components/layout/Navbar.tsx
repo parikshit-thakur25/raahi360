@@ -1,11 +1,23 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Mountain, Compass, GitCompare, Calendar, MapPin, Sparkles, Menu, X } from 'lucide-react';
+import {
+  Compass,
+  GitCompare,
+  Calendar,
+  MapPin,
+  Sparkles,
+  Menu,
+  X,
+  Sun,
+  Moon,
+} from 'lucide-react';
 import { Button } from '../ui/Button';
+import { useTheme } from '../../context/ThemeContext';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   const navLinks = [
     { name: 'Explore', path: '/explore', icon: Compass },
@@ -61,8 +73,28 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* CTA on desktop */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right Actions: Background Color Switcher + Explore CTA */}
+        <div className="hidden md:flex items-center gap-2.5">
+          {/* Black / White Background Color Switcher */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={`Switch Background Color (Current: ${theme === 'dark' ? 'Black' : 'White'})`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all duration-200 bg-slate-800/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:border-slate-500 shadow-2xs"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Moon className="w-3.5 h-3.5 text-blue-400" />
+                <span className="text-slate-200">Black</span>
+              </>
+            ) : (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-slate-200">White</span>
+              </>
+            )}
+          </button>
+
           <Link to="/explore">
             <Button variant="primary" size="sm" className="shadow-xs font-semibold">
               Explore Destinations
@@ -70,14 +102,29 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
-          aria-label="Toggle Navigation Menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile menu button + Theme toggle */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-lg bg-slate-800 text-slate-200 border border-slate-700"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? (
+              <Moon className="w-4 h-4 text-blue-400" />
+            ) : (
+              <Sun className="w-4 h-4 text-amber-400" />
+            )}
+          </button>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -97,20 +144,20 @@ export function Navbar() {
               >
                 <Icon className={`w-5 h-5 ${active ? 'text-blue-400' : 'text-slate-400'}`} />
                 {link.name}
-                {link.badge && (
-                  <span className="ml-auto px-1.5 py-0.5 text-[10px] font-bold rounded bg-teal-400 text-slate-950">
-                    {link.badge}
-                  </span>
-                )}
               </Link>
             );
           })}
-          <div className="pt-3">
-            <Link to="/explore" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="primary" className="w-full justify-center">
-                Explore Destinations
-              </Button>
-            </Link>
+          <div className="pt-2">
+            <button
+              onClick={toggleTheme}
+              className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800 text-sm font-semibold text-white"
+            >
+              <span>Background Color:</span>
+              <span className="flex items-center gap-1.5 text-blue-400">
+                {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                {theme === 'dark' ? 'Black' : 'White'}
+              </span>
+            </button>
           </div>
         </div>
       )}
