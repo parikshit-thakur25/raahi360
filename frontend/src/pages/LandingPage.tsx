@@ -38,8 +38,15 @@ export function LandingPage() {
 
   useEffect(() => {
     destinationApi
-      .getDestinations({ limit: 6 })
-      .then(res => setFeaturedDestinations(res.destinations))
+      .getDestinations({ limit: 50 })
+      .then(res => {
+        const prioritySlugs = ['manali', 'jaipur', 'goa', 'munnar', 'varanasi', 'gulmarg'];
+        const prioritized = prioritySlugs
+          .map(slug => res.destinations.find(d => d.slug === slug))
+          .filter((d): d is Destination => Boolean(d));
+        const remainder = res.destinations.filter(d => !prioritySlugs.includes(d.slug));
+        setFeaturedDestinations([...prioritized, ...remainder].slice(0, 6));
+      })
       .catch(err => console.error('Failed to load featured destinations:', err))
       .finally(() => setLoading(false));
   }, []);
