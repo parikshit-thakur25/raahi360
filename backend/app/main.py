@@ -23,6 +23,25 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
+    # Auto-seed if destinations count is less than 50
+    try:
+        from app.database import async_session
+        from app.models.destination import Destination
+        from sqlalchemy import select, func
+
+        async with async_session() as session:
+            result = await session.execute(select(func.count(Destination.id)))
+            count = result.scalar() or 0
+            if count < 50:
+                import sys
+                backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+                if backend_dir not in sys.path:
+                    sys.path.insert(0, backend_dir)
+                from seed_data import seed
+                await seed()
+    except Exception as e:
+        print(f"Warning: Auto-seed on startup failed: {e}")
+
     # Pre-warm ML models
     HimalayanMLModels.initialize()
     yield

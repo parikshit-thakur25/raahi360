@@ -9,8 +9,11 @@ echo "📦 Installing backend Python requirements..."
 pip install --upgrade pip
 pip install -r backend/requirements.txt
 
-# 2. Seed database
-echo "🌱 Initializing and seeding 29 Himalayan destinations..."
+# 2. Seed database in both root and backend directory
+echo "🌱 Initializing and seeding 50 Indian destinations..."
+cd backend
+python seed_data.py
+cd ..
 python backend/seed_data.py
 
 # 3. Build React Frontend if node is installed, or verify pre-built bundle
