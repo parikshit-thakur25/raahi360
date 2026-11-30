@@ -287,35 +287,6 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* Bottom Intact Summary Strip (No empty space) */}
-          <div
-            className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs ${
-              isDark ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'
-            }`}
-          >
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-              <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                50+ Catalogued Destinations
-              </span>
-              <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Live Meteorological Endpoints
-              </span>
-              <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                FastAPI + React 18 Full-Stack System
-              </span>
-            </div>
-
-            <Link
-              to="/explore"
-              className="inline-flex items-center gap-1 font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-            >
-              Explore Full System
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
         </div>
       </section>
     </div>
