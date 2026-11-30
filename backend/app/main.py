@@ -89,7 +89,10 @@ if os.path.exists(assets_path):
     @app.get("/{full_path:path}", include_in_schema=False)
     async def serve_spa(full_path: str):
         # Don't intercept API or docs routes
-        if full_path.startswith("api") or full_path in ("docs", "redoc", "openapi.json"):
+        if full_path.startswith("api"):
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail="API route not found")
+        if full_path in ("docs", "redoc", "openapi.json"):
             return RedirectResponse(url="/docs")
         # Check if the requested file exists in dist
         target_file = os.path.join(frontend_dist_path, full_path)

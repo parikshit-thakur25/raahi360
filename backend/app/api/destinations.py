@@ -36,10 +36,15 @@ async def get_tags(db: AsyncSession = Depends(get_db)) -> list[str]:
 
 
 @router.get(
-    "/",
+    "",
     response_model=DestinationListResponse,
     summary="List and filter destinations",
     description="Query destinations with optional filtering by state, comma-separated tags, and search keywords.",
+)
+@router.get(
+    "/",
+    response_model=DestinationListResponse,
+    include_in_schema=False,
 )
 async def list_destinations(
     state: str | None = Query(None, description="Filter by state name"),
