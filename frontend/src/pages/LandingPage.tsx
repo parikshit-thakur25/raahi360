@@ -74,17 +74,6 @@ export function LandingPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           {/* Headline */}
           <div className="space-y-3">
-            <div
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-1 transition-all ${
-                isDark
-                  ? 'bg-cyan-950/60 text-cyan-300 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
-                  : 'bg-blue-50 text-blue-700 border border-blue-200/90 shadow-xs'
-              }`}
-            >
-              <Sparkles className={`w-3.5 h-3.5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
-              Pan-India Travel & Weather Intelligence
-            </div>
-
             <h1
               className={`text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] ${
                 isDark ? 'text-white' : 'text-slate-900'

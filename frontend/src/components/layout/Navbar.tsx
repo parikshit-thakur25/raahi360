@@ -25,7 +25,7 @@ export function Navbar() {
     { name: 'Compare', path: '/compare', icon: GitCompare },
     { name: 'Trip Planner', path: '/trip-planner', icon: Calendar },
     { name: 'Live Map', path: '/map', icon: MapPin },
-    { name: 'AI Assistant', path: '/assistant', icon: Sparkles, badge: 'AI' },
+    { name: 'AI Assistant', path: '/assistant', icon: Sparkles },
   ];
 
   const isActive = (path: string) => {
@@ -76,11 +76,6 @@ export function Navbar() {
                   }`}
                 />
                 {link.name}
-                {link.badge && (
-                  <span className="ml-1 px-1.5 py-0.2 text-[10px] font-black rounded-md bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 uppercase shadow-[0_0_8px_rgba(6,182,212,0.4)]">
-                    {link.badge}
-                  </span>
-                )}
               </Link>
             );
           })}
