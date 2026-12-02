@@ -106,12 +106,12 @@ export function DestinationDetailPage() {
     setPackedItems(prev => ({ ...prev, [itemKey]: !prev[itemKey] }));
   };
 
-  const fetchIntelligence = async (selectedProfile: string) => {
+  const fetchIntelligence = async (selectedProfile: string, forceRefresh: boolean = false) => {
     if (!slug) return;
     setLoading(true);
     setError(null);
     try {
-      const data = await intelligenceApi.getDestinationIntelligence(slug, selectedProfile);
+      const data = await intelligenceApi.getDestinationIntelligence(slug, selectedProfile, forceRefresh);
       setIntel(data);
     } catch (err: any) {
       setError(err.message || 'Failed to fetch destination intelligence');
@@ -212,9 +212,9 @@ export function DestinationDetailPage() {
             </button>
 
             <button
-              onClick={() => fetchIntelligence(profile)}
+              onClick={() => fetchIntelligence(profile, true)}
               className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors"
-              title="Refresh live weather (Press R)"
+              title="Refresh live weather (bypass cache)"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>

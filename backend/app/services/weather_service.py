@@ -29,23 +29,26 @@ class WeatherService:
 
     @classmethod
     async def get_destination_weather(
-        cls, db: AsyncSession, destination: Destination
+        cls, db: AsyncSession, destination: Destination, force_refresh: bool = False
     ) -> tuple[CurrentWeatherResponse, ForecastResponse, AirQualityResponse]:
         """Fetch weather, multi-day forecast, and air quality with 15-minute in-memory & DB cache."""
         cache_key = f"weather_full_{destination.slug}"
-        cached = memory_cache.get(cache_key)
-        if cached:
-            return cached
+        if not force_refresh:
+            cached = memory_cache.get(cache_key)
+            if cached:
+                return cached
 
-        # Fetch live data from Open-Meteo
+        # Fetch live data from Open-Meteo with exact elevation downscaling
         weather_raw = await OpenMeteoClient.fetch_weather_and_forecast(
-            destination.latitude, destination.longitude
+            destination.latitude, destination.longitude, destination.elevation_meters
         )
         aq_raw = await OpenMeteoClient.fetch_air_quality(
             destination.latitude, destination.longitude
         )
 
-        now_str = datetime.now(timezone.utc).isoformat()
+        ist_tz = timezone(timedelta(hours=5, minutes=30))
+        now_ist = datetime.now(ist_tz)
+        now_str = now_ist.isoformat()
 
         # Parse Weather & Forecast
         if weather_raw and "current" in weather_raw:
@@ -56,15 +59,15 @@ class WeatherService:
             hourly = weather_raw.get("hourly", {})
             daily = weather_raw.get("daily", {})
 
-            # Hourly visibility and current index matching live hour
+            # Hourly visibility and current index matching live IST hour
             h_all_times = hourly.get("time", [])
-            now_dt = datetime.now()
             current_hour_idx = 0
+            today_ist_str = now_ist.strftime("%Y-%m-%d")
             for idx, t in enumerate(h_all_times):
-                if now_dt.strftime("%Y-%m-%d") in t:
+                if today_ist_str in t:
                     try:
                         hour_val = int(t.split("T")[1][:2])
-                        if hour_val >= now_dt.hour:
+                        if hour_val >= now_ist.hour:
                             current_hour_idx = idx
                             break
                     except Exception:

@@ -140,10 +140,11 @@ export interface DestinationIntelligence {
 export const intelligenceApi = {
   async getDestinationIntelligence(
     slug: string,
-    profile: string = 'general'
+    profile: string = 'general',
+    refresh: boolean = false
   ): Promise<DestinationIntelligence> {
     const res = await apiClient.get<DestinationIntelligence>(
-      `/destinations/${slug}/intelligence?profile=${profile}`
+      `/destinations/${slug}/intelligence?profile=${profile}${refresh ? '&refresh=true' : ''}`
     );
     return res.data;
   },

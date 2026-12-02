@@ -79,10 +79,10 @@ class OpenMeteoClient:
 
     @classmethod
     async def fetch_weather_and_forecast(
-        cls, latitude: float, longitude: float
+        cls, latitude: float, longitude: float, elevation_meters: int | None = None
     ) -> dict[str, Any] | None:
         """Fetch current conditions, 7-day forecast, hourly visibility, and snow data."""
-        params = {
+        params: dict[str, Any] = {
             "latitude": latitude,
             "longitude": longitude,
             "current": [
@@ -117,6 +117,8 @@ class OpenMeteoClient:
             "timezone": "Asia/Kolkata",
             "forecast_days": 7,
         }
+        if elevation_meters is not None:
+            params["elevation"] = elevation_meters
 
         try:
             async with httpx.AsyncClient(timeout=8.0) as client:

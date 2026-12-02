@@ -30,6 +30,7 @@ router = APIRouter(prefix="/api/v1", tags=["Intelligence & Telemetry"])
 async def get_destination_intelligence(
     slug: str,
     profile: str = Query("general", description="User preference profile (general, snow_seeker, clear_skies, family, adventure)"),
+    refresh: bool = Query(False, description="Bypass 15-minute cache and fetch fresh live telemetry"),
     db: AsyncSession = Depends(get_db),
 ) -> DestinationIntelligenceResponse:
     destination = await DestinationService.get_destination_by_slug(db, slug)
@@ -39,7 +40,7 @@ async def get_destination_intelligence(
             detail=f"Destination '{slug}' not found",
         )
 
-    weather, forecast, aq = await WeatherService.get_destination_weather(db, destination)
+    weather, forecast, aq = await WeatherService.get_destination_weather(db, destination, force_refresh=refresh)
     score = RaahiScoreService.compute_score(
         destination=destination,
         weather=weather,
