@@ -85,14 +85,16 @@ export function ExplorePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-[0_0_12px_rgba(6,182,212,0.15)]">
-          <Compass className="w-3.5 h-3.5 text-cyan-400" />
+        <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-semibold border ${
+          isDark ? 'bg-zinc-900 text-teal-400 border-zinc-800' : 'bg-white text-teal-700 border-zinc-200'
+        }`}>
+          <Compass className="w-3.5 h-3.5" />
           Destination Discovery
         </div>
-        <h1 className={`text-3xl sm:text-4xl font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-3xl sm:text-4xl font-bold tracking-tight ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
           Explore Destinations Across India
         </h1>
-        <p className={`text-sm sm:text-base max-w-2xl ${isDark ? 'text-slate-300' : 'text-slate-500'}`}>
+        <p className={`text-sm sm:text-base max-w-2xl ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
           Browse verified tourist destinations across 16 states — from the snowy Himalayas and Rajasthani forts to Kerala backwaters, Western Ghats, and tropical coastlines.
         </p>
       </div>
@@ -118,28 +120,28 @@ export function ExplorePage() {
 
       {/* Controls Strip: Location Origin & Sorting */}
       <div
-        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border text-xs ${
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border text-xs ${
           isDark
-            ? 'glass-card text-slate-200 border-slate-700/60'
-            : 'bg-white border-slate-200/90 shadow-2xs text-slate-700'
+            ? 'bg-[#141417] text-zinc-200 border-zinc-800'
+            : 'bg-white border-zinc-200/90 text-zinc-700'
         }`}
       >
         <div className="flex items-center gap-2">
-          <Navigation className="w-4 h-4 text-cyan-400" />
+          <Navigation className={`w-4 h-4 ${isDark ? 'text-teal-400' : 'text-teal-700'}`} />
           <span className="font-semibold">Departure Point:</span>
           <OriginSelector />
         </div>
 
         <div className="flex items-center gap-2">
-          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+          <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400" />
           <span className="font-semibold">Sort By:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className={`border rounded-lg px-2.5 py-1 font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500 ${
+            className={`border rounded-lg px-2.5 py-1 font-medium focus:outline-none focus:ring-1 focus:ring-teal-600 ${
               isDark
-                ? 'bg-slate-900 border-slate-700 text-white'
-                : 'bg-slate-50 border-slate-200 text-slate-800'
+                ? 'bg-zinc-900 border-zinc-700 text-zinc-100'
+                : 'bg-zinc-50 border-zinc-200 text-zinc-800'
             }`}
           >
             <option value="default">Default Order</option>

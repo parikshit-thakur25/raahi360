@@ -14,8 +14,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem('raahi360_theme');
     if (saved === 'dark' || saved === 'light') return saved;
-    // Default to dark for rich color contrast and zero white-space glare
-    return 'dark';
+    // Default to crisp editorial daylight theme
+    return 'light';
   });
 
   const applyTheme = (mode: ThemeMode) => {
@@ -23,13 +23,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (mode === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
-      document.body.style.backgroundColor = '#080E1A';
-      document.body.style.color = '#F1F5F9';
+      document.body.style.backgroundColor = '#09090B';
+      document.body.style.color = '#F4F4F5';
     } else {
       root.classList.add('light');
       root.classList.remove('dark');
-      document.body.style.backgroundColor = '#F8FAFC';
-      document.body.style.color = '#0F172A';
+      document.body.style.backgroundColor = '#FAF9F6';
+      document.body.style.color = '#18181B';
     }
   };
 

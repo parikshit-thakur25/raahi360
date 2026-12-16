@@ -34,18 +34,18 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass-nav transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 glass-nav transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:shadow-[0_0_22px_rgba(6,182,212,0.6)] transition-all">
+          <div className="w-8 h-8 rounded-lg bg-teal-700 flex items-center justify-center text-white transition-colors group-hover:bg-teal-800">
             <MapPin className="w-4 h-4 text-white" />
           </div>
           <div className="flex items-baseline">
-            <span className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <span className={`text-lg font-bold tracking-tight ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
               Raahi
             </span>
-            <span className="text-xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent ml-0.5">
+            <span className={`text-lg font-bold ml-0.5 ${isDark ? 'text-teal-400' : 'text-teal-700'}`}>
               360
             </span>
           </div>
@@ -60,19 +60,19 @@ export function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all duration-200 ${
+                className={`relative px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${
                   active
                     ? isDark
-                      ? 'text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)]'
-                      : 'text-blue-700 bg-blue-50 border border-blue-200 shadow-xs'
+                      ? 'text-white bg-zinc-800'
+                      : 'text-zinc-900 bg-zinc-200/70'
                     : isDark
-                    ? 'text-slate-300 hover:text-white hover:bg-slate-800/40'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50'
+                    : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 ${
-                    active ? (isDark ? 'text-cyan-400' : 'text-blue-600') : isDark ? 'text-slate-400' : 'text-slate-500'
+                    active ? (isDark ? 'text-teal-400' : 'text-teal-700') : isDark ? 'text-zinc-500' : 'text-zinc-400'
                   }`}
                 />
                 {link.name}
@@ -81,28 +81,27 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Actions: Background Color Switcher + Explore CTA */}
+        {/* Right Actions: Theme Switcher + Explore CTA */}
         <div className="hidden md:flex items-center gap-2.5">
-          {/* Black / White Background Color Switcher with Glassy Border */}
           <button
             type="button"
             onClick={toggleTheme}
-            title={`Switch Background Color (Current: ${isDark ? 'Black' : 'White'})`}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all duration-200 backdrop-blur-md shadow-xs ${
+            title={`Switch to ${isDark ? 'Light' : 'Dark'} mode`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               isDark
-                ? 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-cyan-500/30 hover:border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.12)]'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+                ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-800'
+                : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-200'
             }`}
           >
             {isDark ? (
               <>
-                <Moon className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="text-slate-200 font-bold">Black</span>
+                <Moon className="w-3.5 h-3.5 text-zinc-300" />
+                <span>Dark</span>
               </>
             ) : (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-500" />
-                <span className="text-slate-800 font-bold">White</span>
+                <Sun className="w-3.5 h-3.5 text-amber-600" />
+                <span>Light</span>
               </>
             )}
           </button>
@@ -111,7 +110,11 @@ export function Navbar() {
             <Button
               variant="primary"
               size="sm"
-              className="font-bold shadow-[0_0_15px_rgba(59,130,246,0.3)] bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0"
+              className={`font-semibold border-0 rounded-lg ${
+                isDark
+                  ? 'bg-zinc-100 text-zinc-900 hover:bg-white'
+                  : 'bg-zinc-900 text-white hover:bg-zinc-800'
+              }`}
             >
               Explore Destinations
             </Button>
@@ -123,14 +126,14 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className={`p-2 rounded-xl border backdrop-blur-md ${
+            className={`p-2 rounded-lg border ${
               isDark
-                ? 'bg-slate-900/80 text-cyan-400 border-cyan-500/30'
-                : 'bg-white text-slate-800 border-slate-200'
+                ? 'bg-zinc-900 text-zinc-200 border-zinc-800'
+                : 'bg-white text-zinc-700 border-zinc-200'
             }`}
             aria-label="Toggle theme"
           >
-            {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-500" />}
+            {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-600" />}
           </button>
 
           <button

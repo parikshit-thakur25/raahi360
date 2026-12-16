@@ -69,30 +69,24 @@ export function LandingPage() {
 
   return (
     <div className="space-y-12 pb-12">
-      {/* --- HERO SECTION WITH LIVE NEON & GLASS SEARCH --- */}
-      <section className="relative min-h-[64vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 overflow-hidden">
+      {/* --- HERO SECTION --- */}
+      <section className="relative min-h-[58vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 overflow-hidden">
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           {/* Headline */}
           <div className="space-y-3">
             <h1
-              className={`text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] ${
-                isDark ? 'text-white' : 'text-slate-900'
+              className={`text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] ${
+                isDark ? 'text-zinc-100' : 'text-zinc-900'
               }`}
             >
-              Smart Travel Planner & <br />
-              <span
-                className={
-                  isDark
-                    ? 'bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)]'
-                    : 'bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-700 bg-clip-text text-transparent'
-                }
-              >
+              Smart Travel Planner &amp; <br />
+              <span className={isDark ? 'text-teal-400' : 'text-teal-700'}>
                 Weather Analytics for India
               </span>
             </h1>
             <p
-              className={`text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed ${
-                isDark ? 'text-slate-300 font-normal' : 'text-slate-700 font-medium'
+              className={`text-sm sm:text-base max-w-2xl mx-auto leading-relaxed ${
+                isDark ? 'text-zinc-400' : 'text-zinc-600'
               }`}
             >
               Calculate live driving distance from your location, view real-time Open-Meteo weather forecasts, fog alerts, and travel suitability scores for 40+ Indian destinations.
@@ -101,34 +95,36 @@ export function LandingPage() {
 
           {/* Origin Location Selector Strip */}
           <div className="flex items-center justify-center gap-2 pt-1">
-            <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+            <span className={`text-xs font-medium ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
               Your Starting Point:
             </span>
             <OriginSelector />
           </div>
 
-          {/* Interactive Glass Search Bar */}
+          {/* Interactive Search Bar */}
           <form onSubmit={handleHeroSearch} className="max-w-2xl mx-auto pt-1">
             <div
-              className={`flex flex-col sm:flex-row items-center rounded-2xl p-2 gap-2 border transition-all ${
+              className={`flex flex-col sm:flex-row items-center rounded-xl p-1.5 gap-2 border transition-colors ${
                 isDark
-                  ? 'bg-slate-900/80 backdrop-blur-xl border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.15)] focus-within:border-cyan-400'
-                  : 'bg-white/95 backdrop-blur-xl border-slate-200 shadow-2xl focus-within:border-blue-500'
+                  ? 'bg-[#141417] border-zinc-800 focus-within:border-teal-500'
+                  : 'bg-white border-zinc-200 shadow-sm focus-within:border-zinc-400'
               }`}
             >
-              <div className="flex items-center gap-3 px-3.5 py-2 flex-1 w-full text-slate-800">
-                <Search className="w-5 h-5 text-cyan-400 shrink-0" />
+              <div className="flex items-center gap-3 px-3 py-2 flex-1 w-full">
+                <Search className={`w-4 h-4 shrink-0 ${isDark ? 'text-zinc-400' : 'text-zinc-400'}`} />
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search destination (e.g. Vaishno Devi, Manali, Jaipur, Goa, Munnar...)"
-                  className={`w-full text-sm sm:text-base font-semibold placeholder:text-slate-400 bg-transparent focus:outline-none ${
-                    isDark ? 'text-white' : 'text-slate-900'
+                  className={`w-full text-sm sm:text-base font-medium placeholder:text-zinc-400 bg-transparent focus:outline-none ${
+                    isDark ? 'text-zinc-100' : 'text-zinc-900'
                   }`}
                 />
-                <kbd className="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-slate-800/80 text-slate-400 border border-slate-700 shrink-0">
+                <kbd className={`hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-semibold uppercase rounded border shrink-0 ${
+                  isDark ? 'bg-zinc-800 text-zinc-400 border-zinc-700' : 'bg-zinc-100 text-zinc-500 border-zinc-200'
+                }`}>
                   /
                 </kbd>
               </div>
@@ -136,7 +132,11 @@ export function LandingPage() {
                 type="submit"
                 size="lg"
                 variant="primary"
-                className="w-full sm:w-auto font-bold px-7 shrink-0 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.3)] border-0"
+                className={`w-full sm:w-auto font-semibold px-6 shrink-0 border-0 rounded-lg ${
+                  isDark
+                    ? 'bg-teal-600 hover:bg-teal-500 text-white'
+                    : 'bg-zinc-900 hover:bg-zinc-800 text-white'
+                }`}
               >
                 Search
                 <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -150,13 +150,13 @@ export function LandingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
+            <span className={`text-xs font-mono font-semibold uppercase tracking-wider ${isDark ? 'text-teal-400' : 'text-teal-700'}`}>
               Pan-India Destinations
             </span>
-            <h2 className={`text-2xl sm:text-3xl font-black tracking-tight mt-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight mt-1 ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
               Popular Travel Destinations
             </h2>
-            <p className={`text-xs sm:text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <p className={`text-xs sm:text-sm mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
               Check live road distance from your departure city, elevation, and current atmospheric telemetry.
             </p>
           </div>
@@ -206,88 +206,96 @@ export function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             {/* Stage 1 */}
             <div
-              className={`p-4 rounded-2xl border space-y-2.5 transition-all ${
+              className={`p-4 rounded-xl border space-y-2.5 transition-colors ${
                 isDark
-                  ? 'bg-slate-900/60 border-slate-800 hover:border-cyan-500/40 shadow-xs'
-                  : 'bg-slate-50/80 border-slate-200 hover:border-blue-300'
+                  ? 'bg-[#18181B] border-zinc-800 hover:border-zinc-700'
+                  : 'bg-zinc-50 border-zinc-200/80 hover:border-zinc-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center font-bold text-xs">
+                <div className={`w-7 h-7 rounded-md font-mono flex items-center justify-center font-semibold text-xs border ${
+                  isDark ? 'bg-zinc-800 text-zinc-300 border-zinc-700' : 'bg-white text-zinc-700 border-zinc-200'
+                }`}>
                   01
                 </div>
-                <Route className="w-4 h-4 text-cyan-400" />
+                <Route className={`w-4 h-4 ${isDark ? 'text-teal-400' : 'text-teal-700'}`} />
               </div>
-              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                Highway Distance & Detours
+              <h3 className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
+                Highway Distance &amp; Detours
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 Applies calibrated Indian highway coefficients (~1.74x for northern mountain corridors like NH 44) to provide accurate road driving distances rather than misleading straight flight paths.
               </p>
             </div>
 
             {/* Stage 2 */}
             <div
-              className={`p-4 rounded-2xl border space-y-2.5 transition-all ${
+              className={`p-4 rounded-xl border space-y-2.5 transition-colors ${
                 isDark
-                  ? 'bg-slate-900/60 border-slate-800 hover:border-sky-500/40 shadow-xs'
-                  : 'bg-slate-50/80 border-slate-200 hover:border-blue-300'
+                  ? 'bg-[#18181B] border-zinc-800 hover:border-zinc-700'
+                  : 'bg-zinc-50 border-zinc-200/80 hover:border-zinc-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30 flex items-center justify-center font-bold text-xs">
+                <div className={`w-7 h-7 rounded-md font-mono flex items-center justify-center font-semibold text-xs border ${
+                  isDark ? 'bg-zinc-800 text-zinc-300 border-zinc-700' : 'bg-white text-zinc-700 border-zinc-200'
+                }`}>
                   02
                 </div>
-                <CloudSun className="w-4 h-4 text-sky-400" />
+                <CloudSun className={`w-4 h-4 ${isDark ? 'text-teal-400' : 'text-teal-700'}`} />
               </div>
-              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
                 Open-Meteo Live Telemetry
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 Streams real-time temperature, hourly precipitation chances, snowfall probabilities, wind gusts, and visibility indices directly from Open-Meteo meteorological servers.
               </p>
             </div>
 
             {/* Stage 3 */}
             <div
-              className={`p-4 rounded-2xl border space-y-2.5 transition-all ${
+              className={`p-4 rounded-xl border space-y-2.5 transition-colors ${
                 isDark
-                  ? 'bg-slate-900/60 border-slate-800 hover:border-emerald-500/40 shadow-xs'
-                  : 'bg-slate-50/80 border-slate-200 hover:border-blue-300'
+                  ? 'bg-[#18181B] border-zinc-800 hover:border-zinc-700'
+                  : 'bg-zinc-50 border-zinc-200/80 hover:border-zinc-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs">
+                <div className={`w-7 h-7 rounded-md font-mono flex items-center justify-center font-semibold text-xs border ${
+                  isDark ? 'bg-zinc-800 text-zinc-300 border-zinc-700' : 'bg-white text-zinc-700 border-zinc-200'
+                }`}>
                   03
                 </div>
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-teal-400' : 'text-teal-700'}`} />
               </div>
-              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
                 Travel Suitability Scoring
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 Generates a 0–100 composite score tailored to your travel preference—such as Snow Seeker, Clear Skies, Family, or High Adventure—highlighting optimal visit windows.
               </p>
             </div>
 
             {/* Stage 4 */}
             <div
-              className={`p-4 rounded-2xl border space-y-2.5 transition-all ${
+              className={`p-4 rounded-xl border space-y-2.5 transition-colors ${
                 isDark
-                  ? 'bg-slate-900/60 border-slate-800 hover:border-purple-500/40 shadow-xs'
-                  : 'bg-slate-50/80 border-slate-200 hover:border-blue-300'
+                  ? 'bg-[#18181B] border-zinc-800 hover:border-zinc-700'
+                  : 'bg-zinc-50 border-zinc-200/80 hover:border-zinc-300'
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center justify-center font-bold text-xs">
+                <div className={`w-7 h-7 rounded-md font-mono flex items-center justify-center font-semibold text-xs border ${
+                  isDark ? 'bg-zinc-800 text-zinc-300 border-zinc-700' : 'bg-white text-zinc-700 border-zinc-200'
+                }`}>
                   04
                 </div>
-                <Calendar className="w-4 h-4 text-purple-400" />
+                <Calendar className={`w-4 h-4 ${isDark ? 'text-teal-400' : 'text-teal-700'}`} />
               </div>
-              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
                 Predictive Trip Planning
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 Simulates multi-day travel itineraries with historical weather fallbacks, day-by-day suitability ratings, packing checklists, and seasonal highway pass advisories.
               </p>
             </div>

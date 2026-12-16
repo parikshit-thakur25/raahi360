@@ -160,7 +160,7 @@ export function DestinationDetailPage() {
   // Raahi score color mapping
   const getScoreColorClass = (score: number) => {
     if (score >= 80) return isDark ? 'text-emerald-400 border-emerald-500/50 bg-emerald-500/10' : 'text-emerald-600 border-emerald-500 bg-emerald-50';
-    if (score >= 60) return isDark ? 'text-cyan-400 border-cyan-500/50 bg-cyan-500/10' : 'text-blue-600 border-blue-500 bg-blue-50';
+    if (score >= 60) return isDark ? 'text-teal-600 dark:text-teal-400 border-cyan-500/50 bg-teal-500/10' : 'text-blue-600 border-blue-500 bg-blue-50';
     if (score >= 40) return isDark ? 'text-amber-400 border-amber-500/50 bg-amber-500/10' : 'text-amber-600 border-amber-500 bg-amber-50';
     return isDark ? 'text-rose-400 border-rose-500/50 bg-rose-500/10' : 'text-rose-600 border-rose-500 bg-rose-50';
   };
@@ -200,7 +200,7 @@ export function DestinationDetailPage() {
               onClick={handleShare}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
                 copiedLink
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.3)]'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 '
                   : isDark
                   ? 'bg-slate-800/80 text-slate-300 border-slate-700/80 hover:bg-slate-700 hover:text-white'
                   : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
@@ -224,16 +224,16 @@ export function DestinationDetailPage() {
         {/* Driving Distance & Departure Location Bar */}
         <div
           className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border text-xs ${
-            isDark ? 'glass-card border-slate-700/60 text-slate-200' : 'bg-white border-slate-200/90 shadow-2xs text-slate-700'
+            isDark ? 'bg-[#141417] border-zinc-800 text-slate-200' : 'bg-white border-slate-200/90 shadow-2xs text-slate-700'
           }`}
         >
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.2)]">
+            <div className="w-7 h-7 rounded-lg bg-teal-500/15 text-teal-600 dark:text-teal-400 border border-teal-500/30 flex items-center justify-center shrink-0 ">
               <Navigation className="w-4 h-4" />
             </div>
             <div>
               <span>Road distance from <strong>{origin.name}</strong> to {destination.name}: </span>
-              <strong className="text-cyan-400 font-bold text-sm ml-1">{distance.formatted}</strong>
+              <strong className="text-teal-600 dark:text-teal-400 font-bold text-sm ml-1">{distance.formatted}</strong>
               <span className={`font-medium ml-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>({distance.driveTime})</span>
             </div>
           </div>
@@ -246,8 +246,8 @@ export function DestinationDetailPage() {
 
       {/* --- HERO BANNER & GALLERY --- */}
       <div
-        className={`rounded-3xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 ${
-          isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+        className={`rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 ${
+          isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
         }`}
       >
         {/* Main Photo Gallery */}
@@ -284,13 +284,13 @@ export function DestinationDetailPage() {
 
           {/* Location Badges on photo */}
           <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 backdrop-blur-md text-white border border-white/10 flex items-center gap-1">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-900/90 backdrop-blur-md text-white border border-white/10 flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-blue-400" />
               {destination.state}
             </span>
             {destination.elevation_meters && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/80 backdrop-blur-md text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
-                <Mountain className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-900/90 backdrop-blur-md text-teal-700 dark:text-teal-300 border border-teal-500/30 flex items-center gap-1">
+                <Mountain className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                 {destination.elevation_meters.toLocaleString()}m
               </span>
             )}
@@ -301,7 +301,7 @@ export function DestinationDetailPage() {
         <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-3">
             <div>
-              <span className="text-xs font-bold text-cyan-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider">
                 {destination.region || destination.state}
               </span>
               <h1 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -327,12 +327,12 @@ export function DestinationDetailPage() {
           {/* Quick Condition Strip */}
           <div
             className={`p-4 rounded-2xl border space-y-3 ${
-              isDark ? 'bg-slate-900/80 border-slate-700/70' : 'bg-slate-50 border-slate-200/80'
+              isDark ? 'bg-zinc-900/90 border-zinc-800' : 'bg-slate-50 border-slate-200/80'
             }`}
           >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase tracking-wider">
               <span>Live Observation</span>
-              <span className="text-cyan-400 lowercase font-medium">{weather.observed_at.split('T')[0]}</span>
+              <span className="text-teal-600 dark:text-teal-400 lowercase font-medium">{weather.observed_at.split('T')[0]}</span>
             </div>
 
             <div className="flex items-center justify-between">
@@ -369,7 +369,7 @@ export function DestinationDetailPage() {
                 variant="outline"
                 size="sm"
                 className={`w-full justify-center font-bold ${
-                  isDark ? 'bg-slate-900/60 border-slate-700 text-slate-200 hover:border-cyan-400' : ''
+                  isDark ? 'bg-zinc-900/60 border-slate-700 text-slate-200 hover:border-cyan-400' : ''
                 }`}
               >
                 Compare with Others
@@ -379,7 +379,7 @@ export function DestinationDetailPage() {
               <Button
                 variant="primary"
                 size="sm"
-                className="w-full justify-center font-bold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                className="w-full justify-center font-bold bg-zinc-900 hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white border-0 "
               >
                 Plan Trip Dates
               </Button>
@@ -392,24 +392,24 @@ export function DestinationDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Column (7 cols): Travel Suitability Diagnostics */}
         <section
-          className={`lg:col-span-7 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
-            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          className={`lg:col-span-7 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
+            isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
           }`}
         >
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-zinc-800">
               <div>
                 <div className="flex items-center gap-2">
-                  <Gauge className="w-5 h-5 text-cyan-400" />
+                  <Gauge className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                   <h2 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     Travel Suitability Diagnostic
                   </h2>
                   <button
                     onClick={() => setShowAlgoModal(true)}
-                    className="ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border flex items-center gap-1 transition-all bg-cyan-500/10 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.15)]"
+                    className="ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border flex items-center gap-1 transition-all bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30 hover:bg-teal-500/15 "
                     title="Click to inspect scoring math and factor weights"
                   >
-                    <Calculator className="w-3 h-3 text-cyan-400" />
+                    <Calculator className="w-3 h-3 text-teal-600 dark:text-teal-400" />
                     <span>Inspect Algorithm</span>
                   </button>
                 </div>
@@ -427,7 +427,7 @@ export function DestinationDetailPage() {
                     className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                       profile === p.id
                         ? isDark
-                          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.3)]'
+                          ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/40 '
                           : 'bg-slate-900 text-white shadow-xs'
                         : isDark
                         ? 'bg-slate-800/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -446,7 +446,7 @@ export function DestinationDetailPage() {
               {/* Circular Gauge */}
               <div
                 onClick={() => setShowAlgoModal(true)}
-                className="sm:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl border text-center space-y-2 bg-slate-500/5 border-slate-200/60 dark:border-slate-800 cursor-pointer group hover:border-cyan-500/50 hover:bg-cyan-500/5 transition-all"
+                className="sm:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl border text-center space-y-2 bg-slate-500/5 border-slate-200/60 dark:border-zinc-800 cursor-pointer group hover:border-cyan-500/50 hover:bg-cyan-500/5 transition-all"
                 title="Click to inspect scoring math and factor weights"
               >
                 <div className={`w-28 h-28 rounded-full border-8 flex flex-col items-center justify-center transition-all group-hover:scale-105 ${getScoreColorClass(raahi_score.overall_score)}`}>
@@ -456,10 +456,10 @@ export function DestinationDetailPage() {
                 <div>
                   <div className={`text-sm font-bold flex items-center justify-center gap-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     <span>{raahi_score.category}</span>
-                    <Calculator className="w-3.5 h-3.5 text-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <Calculator className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 opacity-60 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    Profile: {profile.replace('_', ' ')} • <span className="text-cyan-400 underline underline-offset-2">Inspect Math</span>
+                    Profile: {profile.replace('_', ' ')} • <span className="text-teal-600 dark:text-teal-400 underline underline-offset-2">Inspect Math</span>
                   </div>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export function DestinationDetailPage() {
                         <span className={`font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                           {f.label || key.replace('_', ' ')}
                         </span>
-                        <span className={`font-bold ${pct >= 75 ? 'text-emerald-500' : pct >= 50 ? 'text-cyan-400' : 'text-amber-500'}`}>
+                        <span className={`font-bold ${pct >= 75 ? 'text-emerald-500' : pct >= 50 ? 'text-teal-600 dark:text-teal-400' : 'text-amber-500'}`}>
                           {pct}/100
                         </span>
                       </div>
@@ -487,7 +487,7 @@ export function DestinationDetailPage() {
                             pct >= 75
                               ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
                               : pct >= 50
-                              ? 'bg-gradient-to-r from-blue-500 to-cyan-400'
+                              ? 'bg-gradient-to-r from-teal-600 to-teal-500'
                               : 'bg-gradient-to-r from-amber-500 to-rose-400'
                           }`}
                           style={{ width: `${pct}%` }}
@@ -501,7 +501,7 @@ export function DestinationDetailPage() {
           </div>
 
           {/* Condition Verdicts */}
-          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               Active Road & Condition Verdicts
             </span>
@@ -511,7 +511,7 @@ export function DestinationDetailPage() {
                   key={i}
                   className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs leading-relaxed ${
                     isDark
-                      ? 'bg-slate-900/60 border-slate-800/80 text-slate-300'
+                      ? 'bg-zinc-900/60 border-zinc-800/80 text-slate-300'
                       : 'bg-slate-50 border-slate-200/60 text-slate-700'
                   }`}
                 >
@@ -525,14 +525,14 @@ export function DestinationDetailPage() {
 
         {/* Right Column (5 cols): Atmospheric Telemetry & Air Quality */}
         <section
-          className={`lg:col-span-5 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
-            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          className={`lg:col-span-5 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between space-y-6 ${
+            isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
           }`}
         >
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b pb-4 border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between border-b pb-4 border-slate-100 dark:border-zinc-800">
               <div className="flex items-center gap-2">
-                <Wind className="w-5 h-5 text-cyan-400" />
+                <Wind className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                   Atmospheric & AQI Telemetry
                 </h3>
@@ -546,7 +546,7 @@ export function DestinationDetailPage() {
             {/* AQI Banner */}
             <div
               className={`p-4 rounded-2xl border space-y-3 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -555,7 +555,7 @@ export function DestinationDetailPage() {
                     Air Quality Index
                   </span>
                   <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-3xl font-black text-cyan-400">{air_quality.aqi}</span>
+                    <span className="text-3xl font-black text-teal-600 dark:text-teal-400">{air_quality.aqi}</span>
                     <span className="text-xs font-semibold text-slate-400">AQI</span>
                   </div>
                 </div>
@@ -586,7 +586,7 @@ export function DestinationDetailPage() {
 
             {/* 4 Sensor Reading Blocks */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                 <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
                   <Droplets className="w-3.5 h-3.5 text-blue-400" />
                   <span>Humidity</span>
@@ -596,9 +596,9 @@ export function DestinationDetailPage() {
                 </div>
               </div>
 
-              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                 <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
-                  <Wind className="w-3.5 h-3.5 text-cyan-400" />
+                  <Wind className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                   <span>Wind Velocity</span>
                 </div>
                 <div className={`text-base font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
@@ -606,7 +606,7 @@ export function DestinationDetailPage() {
                 </div>
               </div>
 
-              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                 <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
                   <Eye className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Highway Visibility</span>
@@ -616,7 +616,7 @@ export function DestinationDetailPage() {
                 </div>
               </div>
 
-              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+              <div className={`p-3 rounded-2xl border space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                 <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
                   <Sun className="w-3.5 h-3.5 text-amber-400" />
                   <span>Solar Window</span>
@@ -628,9 +628,9 @@ export function DestinationDetailPage() {
             </div>
           </div>
 
-          <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
             <span>Elevation: {destination.elevation_meters ? `${destination.elevation_meters.toLocaleString()} m` : 'Sea level'}</span>
-            <span className="text-cyan-400 font-medium">Open-Meteo High-Res</span>
+            <span className="text-teal-600 dark:text-teal-400 font-medium">Open-Meteo High-Res</span>
           </div>
         </section>
       </div>
@@ -638,14 +638,14 @@ export function DestinationDetailPage() {
       {/* --- LIVE HIGHWAY TRANSIT & ROAD CONDITIONS PANEL --- */}
       {live_road_status && (
         <section
-          className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
-            isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+          className={`rounded-2xl border p-6 sm:p-7 space-y-6 ${
+            isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
           }`}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 border-slate-100 dark:border-zinc-800">
             <div>
               <div className="flex items-center gap-2">
-                <Car className="w-5 h-5 text-cyan-400" />
+                <Car className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                   Live Highway Transit & Mountain Pass Telemetry
                 </h3>
@@ -661,7 +661,7 @@ export function DestinationDetailPage() {
                   : live_road_status.hazard_level === 'high'
                   ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                   : live_road_status.hazard_level === 'moderate'
-                  ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+                  ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30'
                   : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
               }`}>
                 <span className={`w-2 h-2 rounded-full ${
@@ -676,7 +676,7 @@ export function DestinationDetailPage() {
             {/* Grip & Traction Meter */}
             <div
               className={`p-4.5 rounded-2xl border space-y-3 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -707,7 +707,7 @@ export function DestinationDetailPage() {
             {/* Driving Speed Recommendation */}
             <div
               className={`p-4.5 rounded-2xl border space-y-3 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Recommended Speed</span>
@@ -722,11 +722,11 @@ export function DestinationDetailPage() {
             {/* Pass Connectivity */}
             <div
               className={`p-4.5 rounded-2xl border space-y-3 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Pass & Highway Status</span>
-              <div className="text-sm font-black text-cyan-400">
+              <div className="text-sm font-black text-teal-600 dark:text-teal-400">
                 {live_road_status.pass_connectivity}
               </div>
               <div className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
@@ -737,7 +737,7 @@ export function DestinationDetailPage() {
 
           {/* Live Road Notes */}
           {live_road_status.advisory_notes.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                 Live Road Advisory Bulletins
               </span>
@@ -746,10 +746,10 @@ export function DestinationDetailPage() {
                   <div
                     key={i}
                     className={`flex items-start gap-2.5 p-3 rounded-xl border text-xs leading-relaxed ${
-                      isDark ? 'bg-slate-900/40 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200/60 text-slate-700'
+                      isDark ? 'bg-zinc-900/40 border-zinc-800 text-slate-300' : 'bg-slate-50 border-slate-200/60 text-slate-700'
                     }`}
                   >
-                    <Route className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                    <Route className="w-4 h-4 text-teal-600 dark:text-teal-400 mt-0.5 shrink-0" />
                     <span>{note}</span>
                   </div>
                 ))}
@@ -764,14 +764,14 @@ export function DestinationDetailPage() {
         {/* Left Column (5 cols): Route Cellular & Telecom Coverage */}
         {intel.network_coverage && (
           <section
-            className={`lg:col-span-5 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-5 ${
-              isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+            className={`lg:col-span-5 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between space-y-5 ${
+              isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
             }`}
           >
             <div className="space-y-4">
-              <div className="border-b pb-4 border-slate-100 dark:border-slate-800">
+              <div className="border-b pb-4 border-slate-100 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
-                  <Signal className="w-5 h-5 text-cyan-400" />
+                  <Signal className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                   <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     Route Telecom Intelligence
                   </h3>
@@ -783,17 +783,17 @@ export function DestinationDetailPage() {
 
               {/* 3 Operators Status Grid */}
               <div className="grid grid-cols-3 gap-2.5">
-                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Jio (5G)</span>
-                  <div className="text-xs font-black text-cyan-400 leading-tight">{intel.network_coverage.jio_status}</div>
+                  <div className="text-xs font-black text-teal-600 dark:text-teal-400 leading-tight">{intel.network_coverage.jio_status}</div>
                 </div>
 
-                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Airtel</span>
                   <div className="text-xs font-black text-emerald-400 leading-tight">{intel.network_coverage.airtel_status}</div>
                 </div>
 
-                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'}`}>
+                <div className={`p-3 rounded-2xl border text-center space-y-1 ${isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'}`}>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">BSNL</span>
                   <div className="text-xs font-black text-amber-400 leading-tight">{intel.network_coverage.bsnl_status}</div>
                 </div>
@@ -801,10 +801,10 @@ export function DestinationDetailPage() {
 
               {/* Corridor Realities */}
               <div className={`p-3.5 rounded-2xl border text-xs leading-relaxed space-y-2 ${
-                isDark ? 'bg-slate-900/40 border-slate-800/80 text-slate-300' : 'bg-slate-50 border-slate-200/70 text-slate-700'
+                isDark ? 'bg-zinc-900/40 border-zinc-800/80 text-slate-300' : 'bg-slate-50 border-slate-200/70 text-slate-700'
               }`}>
                 <div className="flex items-center gap-2 font-bold text-slate-400 uppercase text-[10px] tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                   <span>Verified Ground Report</span>
                 </div>
                 <p>{intel.network_coverage.corridor_summary}</p>
@@ -818,9 +818,9 @@ export function DestinationDetailPage() {
               )}
             </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+            <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
               <span>Telecom Registry: Pan-India Corridors</span>
-              <span className="text-cyan-400 font-medium font-mono">Live Carrier Status</span>
+              <span className="text-teal-600 dark:text-teal-400 font-medium font-mono">Live Carrier Status</span>
             </div>
           </section>
         )}
@@ -828,12 +828,12 @@ export function DestinationDetailPage() {
         {/* Right Column (7 cols): Dynamic Live Smart Packing Checklist */}
         {intel.smart_packing_checklist && intel.smart_packing_checklist.length > 0 && (
           <section
-            className={`lg:col-span-7 rounded-3xl border p-6 sm:p-7 flex flex-col justify-between space-y-5 ${
-              isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+            className={`lg:col-span-7 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between space-y-5 ${
+              isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
             }`}
           >
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-100 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-100 dark:border-zinc-800">
                 <div>
                   <div className="flex items-center gap-2">
                     <CheckSquare className="w-5 h-5 text-emerald-400" />
@@ -865,7 +865,7 @@ export function DestinationDetailPage() {
                             ? 'bg-emerald-950/20 border-emerald-500/40 text-slate-400 opacity-70'
                             : 'bg-emerald-50/60 border-emerald-200 text-slate-500'
                           : isDark
-                          ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-200'
+                          ? 'bg-zinc-900/60 border-zinc-800 hover:border-slate-700 text-slate-200'
                           : 'bg-slate-50 border-slate-200/70 hover:border-slate-300 text-slate-800'
                       }`}
                     >
@@ -886,7 +886,7 @@ export function DestinationDetailPage() {
                           </span>
                         </div>
                         <div className="text-[11px] text-slate-400 leading-snug">
-                          <span className="font-semibold text-cyan-400">{item.category}:</span> {item.reason}
+                          <span className="font-semibold text-teal-600 dark:text-teal-400">{item.category}:</span> {item.reason}
                         </div>
                       </div>
                     </div>
@@ -895,7 +895,7 @@ export function DestinationDetailPage() {
               </div>
             </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+            <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
               <span>Interactive Checklist • Click items to mark packed</span>
               <span className="text-emerald-400 font-medium">Smart Telemetry Driven</span>
             </div>
@@ -905,14 +905,14 @@ export function DestinationDetailPage() {
 
       {/* --- 7-DAY OUTLOOK & 24-HOUR PROGRESSION --- */}
       <section
-        className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
-          isDark ? 'glass-card border-slate-700/60' : 'bg-white border-slate-200/90 shadow-xs'
+        className={`rounded-2xl border p-6 sm:p-7 space-y-6 ${
+          isDark ? 'bg-[#141417] border-zinc-800' : 'bg-white border-slate-200/90 shadow-xs'
         }`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-100 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-100 dark:border-zinc-800">
           <div>
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-cyan-400" />
+              <Calendar className="w-5 h-5 text-teal-600 dark:text-teal-400" />
               <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 7-Day Meteorological Outlook
               </h3>
@@ -921,7 +921,7 @@ export function DestinationDetailPage() {
               Daily temperature boundaries, precipitation odds, and atmospheric state.
             </p>
           </div>
-          <span className="text-xs font-semibold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 w-fit">
+          <span className="text-xs font-semibold text-teal-600 dark:text-teal-400 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20 w-fit">
             7-Day Synoptic Forecast
           </span>
         </div>
@@ -934,15 +934,15 @@ export function DestinationDetailPage() {
               className={`p-3.5 rounded-2xl border text-center space-y-2 transition-all flex flex-col justify-between ${
                 idx === 0
                   ? isDark
-                    ? 'bg-cyan-500/10 border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.15)]'
+                    ? 'bg-teal-500/10 border-teal-500/40 '
                     : 'bg-blue-50/70 border-blue-200 shadow-xs'
                   : isDark
-                  ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  ? 'bg-zinc-900/60 border-zinc-800 hover:border-slate-700'
                   : 'bg-slate-50/70 border-slate-200/80 hover:border-slate-300'
               }`}
             >
               <div>
-                <div className={`text-xs font-bold ${idx === 0 ? 'text-cyan-400' : isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                <div className={`text-xs font-bold ${idx === 0 ? 'text-teal-600 dark:text-teal-400' : isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                   {idx === 0 ? 'Today' : day.day_name}
                 </div>
                 <div className="text-[10px] text-slate-400">{day.date.slice(5)}</div>
@@ -982,7 +982,7 @@ export function DestinationDetailPage() {
 
         {/* 24-Hour Hourly Temperature Curve */}
         {forecast.hourly_24h && forecast.hourly_24h.length > 0 && (
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 space-y-3">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>24-Hour Diurnal Temperature Trend</span>
               <span className="text-slate-400">Degrees Celsius (°C)</span>
@@ -1028,13 +1028,13 @@ export function DestinationDetailPage() {
       {/* --- SEASONAL GUIDE & BEST TIME TO VISIT --- */}
       {destination.seasonal_info && (
         <section
-          className={`rounded-3xl border p-6 sm:p-7 space-y-6 ${
-            isDark ? 'glass-card border-slate-700/60 text-white' : 'bg-white border-slate-200/90 shadow-xs text-slate-900'
+          className={`rounded-2xl border p-6 sm:p-7 space-y-6 ${
+            isDark ? 'bg-[#141417] border-zinc-800 text-white' : 'bg-white border-slate-200/90 shadow-xs text-slate-900'
           }`}
         >
-          <div className="border-b pb-4 border-slate-100 dark:border-slate-800">
+          <div className="border-b pb-4 border-slate-100 dark:border-zinc-800">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-cyan-400" />
+              <Sparkles className="w-5 h-5 text-teal-600 dark:text-teal-400" />
               <h3 className={`text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 Best Time to Visit & Seasonal Guide
               </h3>
@@ -1047,7 +1047,7 @@ export function DestinationDetailPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div
               className={`p-4 rounded-2xl border space-y-2.5 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <div className="text-xs font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1.5">
@@ -1071,7 +1071,7 @@ export function DestinationDetailPage() {
 
             <div
               className={`p-4 rounded-2xl border space-y-2.5 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
               <div className="text-xs font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1.5">
@@ -1098,10 +1098,10 @@ export function DestinationDetailPage() {
 
             <div
               className={`p-4 rounded-2xl border space-y-2.5 ${
-                isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200/70'
+                isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-slate-50 border-slate-200/70'
               }`}
             >
-              <div className="text-xs font-bold text-cyan-500 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wider flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-cyan-500" />
                 Winter Season Info & Gear
               </div>
@@ -1120,7 +1120,7 @@ export function DestinationDetailPage() {
       {showAlgoModal && raahi_score.algorithm_breakdown && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            className={`w-full max-w-2xl rounded-3xl border p-6 sm:p-7 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto ${
+            className={`w-full max-w-2xl rounded-2xl border p-6 sm:p-7 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto ${
               isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -1134,7 +1134,7 @@ export function DestinationDetailPage() {
 
             {/* Modal Header */}
             <div className="space-y-1.5 pr-8">
-              <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400 text-xs font-mono font-bold uppercase tracking-wider">
                 <Calculator className="w-4 h-4" />
                 <span>Open Telemetry Scoring Formula</span>
               </div>
@@ -1148,7 +1148,7 @@ export function DestinationDetailPage() {
 
             {/* Formula Block */}
             <div className={`p-4 rounded-2xl border font-mono text-xs space-y-2 ${
-              isDark ? 'bg-slate-950 border-cyan-500/30 text-cyan-300' : 'bg-slate-50 border-cyan-200 text-cyan-900'
+              isDark ? 'bg-slate-950 border-teal-500/30 text-teal-700 dark:text-teal-300' : 'bg-slate-50 border-cyan-200 text-cyan-900'
             }`}>
               <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">General Mathematical Equation</div>
               <div className="text-sm font-bold text-white tracking-wide">
@@ -1176,7 +1176,7 @@ export function DestinationDetailPage() {
                     <div
                       key={factorKey}
                       className={`p-3 rounded-2xl border flex items-center justify-between text-xs ${
-                        isDark ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-200/80'
+                        isDark ? 'bg-slate-800/40 border-zinc-800' : 'bg-slate-50 border-slate-200/80'
                       }`}
                     >
                       <div className="space-y-0.5">
@@ -1192,7 +1192,7 @@ export function DestinationDetailPage() {
                       </div>
 
                       <div className="text-right">
-                        <div className="text-base font-black text-cyan-400">
+                        <div className="text-base font-black text-teal-600 dark:text-teal-400">
                           +{pts} pts
                         </div>
                         <div className="text-[10px] text-slate-400">contributed</div>
