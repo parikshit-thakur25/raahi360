@@ -1150,11 +1150,11 @@ export function DestinationDetailPage() {
             <div className={`p-4 rounded-2xl border font-mono text-xs space-y-2 ${
               isDark ? 'bg-slate-950 border-teal-500/30 text-teal-700 dark:text-teal-300' : 'bg-slate-50 border-cyan-200 text-cyan-900'
             }`}>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">General Mathematical Equation</div>
-              <div className="text-sm font-bold text-white tracking-wide">
+              <div className={`text-[10px] uppercase tracking-widest font-bold ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>General Mathematical Equation</div>
+              <div className={`text-sm font-bold tracking-wide ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                 {raahi_score.algorithm_breakdown.formula}
               </div>
-              <div className="text-[11px] text-slate-400 font-sans leading-relaxed">
+              <div className={`text-[11px] font-sans leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 {raahi_score.algorithm_breakdown.explanation}
               </div>
             </div>
@@ -1182,7 +1182,7 @@ export function DestinationDetailPage() {
                       <div className="space-y-0.5">
                         <div className="font-bold flex items-center gap-2">
                           <span>{label}</span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-700/50 text-slate-300">
+                          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isDark ? 'bg-zinc-800 text-zinc-300' : 'bg-zinc-200/80 text-zinc-700'}`}>
                             Weight: {weightPct}%
                           </span>
                         </div>
