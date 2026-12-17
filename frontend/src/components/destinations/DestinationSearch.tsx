@@ -13,10 +13,17 @@ export function DestinationSearch({
   placeholder = 'Search destinations, regions, hill stations...',
 }: DestinationSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  const shortcutLabel = isMac ? '⌘K' : 'Ctrl+K';
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement !== inputRef.current) {
+      const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      const isSlash = e.key === '/' && document.activeElement !== inputRef.current;
+      if (isCmdK) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      } else if (isSlash) {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
         e.preventDefault();
         inputRef.current?.focus();
@@ -28,7 +35,7 @@ export function DestinationSearch({
 
   return (
     <div className="relative w-full">
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none">
         <Search className="w-4 h-4" />
       </div>
       <input
@@ -37,20 +44,20 @@ export function DestinationSearch({
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-white dark:bg-slate-900/90 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700/80 rounded-2xl pl-11 pr-20 py-3 text-sm shadow-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
+        className="w-full bg-white dark:bg-[#141417] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-11 pr-20 py-3 text-sm shadow-2xs placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent transition-all"
       />
       <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
         {value ? (
           <button
             onClick={() => onChange('')}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-full transition-colors"
+            className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-full transition-colors"
             aria-label="Clear search"
           >
             <X className="w-4 h-4" />
           </button>
         ) : (
-          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700">
-            /
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
+            {shortcutLabel}
           </kbd>
         )}
       </div>

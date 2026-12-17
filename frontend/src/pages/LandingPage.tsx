@@ -30,10 +30,17 @@ export function LandingPage() {
   const isDark = theme === 'dark';
   const navigate = useNavigate();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  const shortcutLabel = isMac ? '⌘K' : 'Ctrl+K';
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement !== searchInputRef.current) {
+      const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      const isSlash = e.key === '/' && document.activeElement !== searchInputRef.current;
+      if (isCmdK) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (isSlash) {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
         e.preventDefault();
         searchInputRef.current?.focus();
@@ -122,10 +129,10 @@ export function LandingPage() {
                     isDark ? 'text-zinc-100' : 'text-zinc-900'
                   }`}
                 />
-                <kbd className={`hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-semibold uppercase rounded border shrink-0 ${
+                <kbd className={`hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-semibold rounded border shrink-0 ${
                   isDark ? 'bg-zinc-800 text-zinc-400 border-zinc-700' : 'bg-zinc-100 text-zinc-500 border-zinc-200'
                 }`}>
-                  /
+                  {shortcutLabel}
                 </kbd>
               </div>
               <Button
