@@ -8,11 +8,12 @@ import { useTheme } from '../context/ThemeContext';
 import { formatElevation } from '../utils/formatters';
 
 // Fix standard Leaflet default marker icons for bundlers
-const customMarkerIcon = (color: string) =>
-  new L.DivIcon({
+const customMarkerIcon = (color: string) => {
+  const safeColor = /^#[0-9A-Fa-f]{6}$/.test(color) ? color : '#3B82F6';
+  return new L.DivIcon({
     className: 'custom-leaflet-marker',
     html: `
-      <div style="background-color: ${color}; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+      <div style="background-color: ${safeColor}; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
         <div style="background-color: white; width: 8px; height: 8px; border-radius: 50%;"></div>
       </div>
     `,
@@ -20,6 +21,7 @@ const customMarkerIcon = (color: string) =>
     iconAnchor: [14, 14],
     popupAnchor: [0, -14],
   });
+};
 
 export function MapPage() {
   const { destinations, loading } = useDestinations({ limit: 100 });

@@ -17,13 +17,18 @@ class Settings(BaseSettings):
     )
 
     APP_NAME: str = "Raahi360"
-    DEBUG: bool = True
+    DEBUG: bool = False
     DATABASE_URL: str = "sqlite+aiosqlite:///./raahi360.db"
-    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+    CORS_ORIGINS: list[str] = [
+        "https://raahi360.parikshit07.tech",
+        "https://raahi360.onrender.com",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
     OWM_API_KEY: str = ""
 
-    # Future JWT config
-    JWT_SECRET_KEY: str = "default-secret-key"
+    # Future JWT config (must be provided via environment before enabling auth)
+    JWT_SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 

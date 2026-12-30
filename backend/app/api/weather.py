@@ -1,6 +1,8 @@
 """API routes for Weather telemetry, Raahi Scores, Comparisons, and Trip Planning."""
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from datetime import date
+from typing import Annotated, Literal
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_db
@@ -20,6 +22,9 @@ from app.services.trip_service import TripPlannerService
 
 router = APIRouter(prefix="/api/v1", tags=["Intelligence & Telemetry"])
 
+ProfileType = Literal["general", "snow_seeker", "clear_skies", "family", "adventure"]
+SlugParam = Annotated[str, Path(pattern=r"^[a-z0-9-]+$", max_length=100)]
+
 
 @router.get(
     "/destinations/{slug}/intelligence",
@@ -28,8 +33,8 @@ router = APIRouter(prefix="/api/v1", tags=["Intelligence & Telemetry"])
     description="Retrieve unified current weather, 7-day forecast, hourly visibility, air quality, and Raahi Score.",
 )
 async def get_destination_intelligence(
-    slug: str,
-    profile: str = Query("general", description="User preference profile (general, snow_seeker, clear_skies, family, adventure)"),
+    slug: SlugParam,
+    profile: ProfileType = Query("general", description="User preference profile (general, snow_seeker, clear_skies, family, adventure)"),
     refresh: bool = Query(False, description="Bypass 15-minute cache and fetch fresh live telemetry"),
     db: AsyncSession = Depends(get_db),
 ) -> DestinationIntelligenceResponse:
@@ -84,7 +89,7 @@ async def get_destination_intelligence(
     summary="Get current weather telemetry",
 )
 async def get_current_weather(
-    slug: str,
+    slug: SlugParam,
     db: AsyncSession = Depends(get_db),
 ) -> CurrentWeatherResponse:
     destination = await DestinationService.get_destination_by_slug(db, slug)
@@ -100,7 +105,7 @@ async def get_current_weather(
     summary="Get 7-day forecast and hourly visibility",
 )
 async def get_forecast(
-    slug: str,
+    slug: SlugParam,
     db: AsyncSession = Depends(get_db),
 ) -> ForecastResponse:
     destination = await DestinationService.get_destination_by_slug(db, slug)
@@ -116,7 +121,7 @@ async def get_forecast(
     summary="Get air quality telemetry",
 )
 async def get_air_quality(
-    slug: str,
+    slug: SlugParam,
     db: AsyncSession = Depends(get_db),
 ) -> AirQualityResponse:
     destination = await DestinationService.get_destination_by_slug(db, slug)
@@ -132,8 +137,8 @@ async def get_air_quality(
     summary="Get Raahi Score suitability breakdown",
 )
 async def get_raahi_score(
-    slug: str,
-    profile: str = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
+    slug: SlugParam,
+    profile: ProfileType = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
     db: AsyncSession = Depends(get_db),
 ) -> RaahiScoreResponse:
     destination = await DestinationService.get_destination_by_slug(db, slug)
@@ -153,11 +158,11 @@ async def get_raahi_score(
     summary="Compare up to 3 destinations side by side",
 )
 async def compare_destinations(
-    slugs: str = Query(..., description="Comma-separated slugs, e.g. gulmarg,manali,auli"),
-    profile: str = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
+    slugs: str = Query(..., min_length=1, max_length=200, description="Comma-separated slugs, e.g. gulmarg,manali,auli"),
+    profile: ProfileType = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
     db: AsyncSession = Depends(get_db),
 ):
-    slug_list = [s.strip().lower() for s in slugs.split(",") if s.strip()]
+    slug_list = [s.strip().lower() for s in slugs.split(",") if s.strip()][:3]
     return await ComparisonService.compare_destinations(db, slug_list, profile=profile)
 
 
@@ -166,17 +171,17 @@ async def compare_destinations(
     summary="Smart Trip Planner analysis for dates and duration",
 )
 async def plan_trip(
-    destination: str = Query(..., description="Destination slug"),
-    start_date: str = Query(..., description="Start date YYYY-MM-DD"),
+    destination: str = Query(..., pattern=r"^[a-z0-9-]+$", max_length=100, description="Destination slug"),
+    start_date: date = Query(..., description="Start date YYYY-MM-DD"),
     duration: int = Query(3, ge=1, le=14, description="Trip duration in days"),
-    profile: str = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
+    profile: ProfileType = Query("general", description="general, snow_seeker, clear_skies, family, adventure"),
     db: AsyncSession = Depends(get_db),
 ):
     try:
         return await TripPlannerService.analyze_trip(
             db=db,
             destination_slug=destination,
-            start_date_str=start_date,
+            start_date_str=start_date.isoformat(),
             duration_days=duration,
             profile=profile,
         )

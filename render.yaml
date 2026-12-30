@@ -15,5 +15,7 @@ services:
         value: "Raahi360"
       - key: DATABASE_URL
         value: "sqlite+aiosqlite:///./raahi360.db"
+      - key: CORS_ORIGINS
+        value: '["https://raahi360.parikshit07.tech","https://raahi360.onrender.com"]'
       - key: OWM_API_KEY
         sync: false

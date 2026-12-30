@@ -1,6 +1,7 @@
 """API routes for destination exploration and discovery."""
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from typing import Annotated
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_db
@@ -47,9 +48,9 @@ async def get_tags(db: AsyncSession = Depends(get_db)) -> list[str]:
     include_in_schema=False,
 )
 async def list_destinations(
-    state: str | None = Query(None, description="Filter by state name"),
-    tags: str | None = Query(None, description="Comma-separated tags (e.g. snow,adventure)"),
-    search: str | None = Query(None, description="Keyword search against name, region, description"),
+    state: str | None = Query(None, max_length=80, description="Filter by state name"),
+    tags: str | None = Query(None, max_length=150, description="Comma-separated tags (e.g. snow,adventure)"),
+    search: str | None = Query(None, max_length=120, description="Keyword search against name, region, description"),
     limit: int = Query(50, ge=1, le=100, description="Page limit"),
     offset: int = Query(0, ge=0, description="Offset for pagination"),
     db: AsyncSession = Depends(get_db),
@@ -78,7 +79,7 @@ async def list_destinations(
     description="Retrieve complete destination details by its slug identifier.",
 )
 async def get_destination_by_slug(
-    slug: str,
+    slug: Annotated[str, Path(pattern=r"^[a-z0-9-]+$", max_length=100)],
     db: AsyncSession = Depends(get_db),
 ) -> DestinationResponse:
     """Fetch individual destination details."""
