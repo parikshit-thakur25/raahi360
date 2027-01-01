@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://raahi360.parikshit07.tech"><img src="https://img.shields.io/badge/Live_Platform-raahi360.parikshit07.tech-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" /></a>
-  <a href="https://raahi360.onrender.com"><img src="https://img.shields.io/badge/Render-Hosted-46e3b7?style=for-the-badge&logo=render&logoColor=black" alt="Render" /></a>
+  <img src="https://img.shields.io/badge/Status-Rebuild_in_Progress-f59e0b?style=for-the-badge" alt="Rebuild in Progress" />
 </p>
 
 <p align="center">
@@ -115,7 +114,7 @@ A transparent, explainable composite score calculated using calibrated environme
 | **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Recharts, Lucide Icons, Leaflet / React-Leaflet |
 | **Backend** | Python 3.12, FastAPI, SQLAlchemy (Async), Pydantic v2, Uvicorn |
 | **Telemetry & Data** | Open-Meteo Weather API, SQLite, Scikit-Learn |
-| **Deployment** | Docker, Render Cloud Platform, Custom DNS (`raahi360.parikshit07.tech`) |
+| **Deployment** | Docker (Local Development; live deployment paused for UI/UX rebuild) |
 
 ---
 
