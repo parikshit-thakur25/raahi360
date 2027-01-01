@@ -16,22 +16,4 @@ python seed_data.py
 cd ..
 python backend/seed_data.py
 
-# 3. Build React Frontend if node is installed, or verify pre-built bundle
-if command -v npm &> /dev/null; then
-    echo "⚛️ Node.js found. Building fresh production frontend bundle..."
-    cd frontend
-    npm install
-    npm run build
-    cd ..
-else
-    echo "ℹ️ Node.js not found in current environment. Using pre-built frontend distribution in frontend/dist/."
-fi
-
-if [ -f "frontend/dist/index.html" ]; then
-    echo "✅ Frontend distribution verified at frontend/dist/index.html"
-else
-    echo "❌ Error: frontend/dist/index.html not found!"
-    exit 1
-fi
-
-echo "🚀 Raahi360 build complete and ready to serve!"
+echo "🚀 Raahi360 backend build complete and ready to serve!"

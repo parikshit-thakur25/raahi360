@@ -4,13 +4,11 @@ import os
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from pathlib import Path
 from typing import AsyncGenerator
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from app.api.destinations import router as destinations_router
 from app.api.weather import router as weather_router
@@ -148,41 +146,9 @@ async def health_check():
     }
 
 
-# Static frontend mounting for production (Render single-service deployment)
-frontend_dist_path = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
-assets_path = frontend_dist_path / "assets"
-
-if assets_path.exists():
-    app.mount("/assets", StaticFiles(directory=str(assets_path)), name="static-assets")
-
-    images_path = frontend_dist_path / "images"
-    if images_path.exists():
-        app.mount("/images", StaticFiles(directory=str(images_path)), name="static-images")
-
-    @app.get("/{full_path:path}", include_in_schema=False)
-    async def serve_spa(full_path: str):
-        if full_path.startswith("api"):
-            raise HTTPException(status_code=404, detail="API route not found")
-        if full_path in ("docs", "redoc", "openapi.json"):
-            if settings.DEBUG:
-                return RedirectResponse(url="/docs")
-            raise HTTPException(status_code=404, detail="Not found")
-
-        # Safely resolve static file strictly within frontend_dist_path
-        if full_path:
-            candidate = (frontend_dist_path / full_path).resolve()
-            if not candidate.is_relative_to(frontend_dist_path):
-                raise HTTPException(status_code=403, detail="Forbidden")
-            if candidate.is_file():
-                return FileResponse(str(candidate))
-
-        index_file = frontend_dist_path / "index.html"
-        if index_file.exists():
-            return FileResponse(str(index_file))
-        raise HTTPException(status_code=404, detail="Frontend bundle not found")
-else:
-    @app.get("/", include_in_schema=False)
-    async def root_redirect():
-        if settings.DEBUG:
-            return RedirectResponse(url="/docs")
-        return {"app": settings.APP_NAME, "status": "running"}
+@app.get("/", include_in_schema=False)
+async def root_redirect():
+    """Root endpoint while frontend UI is removed for rebuild."""
+    if settings.DEBUG:
+        return RedirectResponse(url="/docs")
+    return {"app": settings.APP_NAME, "status": "running", "ui": "rebuild_in_progress"}
